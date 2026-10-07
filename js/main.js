@@ -2,7 +2,7 @@ if (
   typeof document.title !== "string" ||
   document.title.includes("[object Object]")
 ) {
-  document.title = "Mahmoud Najmeh | Data Engineering & Full-Stack Developer";
+  document.title = "Mahmoud Najmeh | Data Engineer & Data Analyst";
 }
 
 /**
@@ -11,8 +11,14 @@ if (
  */
 (function () {
   const allowedTitles = [
-    "Mahmoud Najmeh | Data Engineering & Full-Stack Developer",
-    "Mahmoud Najmeh - Portfolio",
+    "Mahmoud Najmeh | Data Engineer & Data Analyst",
+    "Mahmoud Najmeh | Data Engineer & Datenanalyst",
+    "Mahmoud Najmeh | Inżynier Danych i Analityk Danych",
+    "Mahmoud Najmeh | Ingénieur Data & Analyste de Données",
+    "Mahmoud Najmeh | Veri Mühendisi & Veri Analisti",
+    "Махмуд Наджмех | Инженер данных и Аналитик данных",
+    "محمود نجمة | مهندس بيانات ومحلل بيانات",
+    "מחמוד נג'מה | מהנדס נתונים ואנליסט נתונים",
   ];
 
   if (!allowedTitles.includes(document.title)) {

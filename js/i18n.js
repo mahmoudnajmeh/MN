@@ -1,8 +1,8 @@
 const translations = {
   en: {
-    title: "Mahmoud Najmeh | Data Engineering & Full-Stack Developer",
+    title: "Mahmoud Najmeh | Data Engineer & Data Analyst",
     ops: {
-      brand: "DATA ENGINEER",
+      brand: "DATA ENGINEER & DATA ANALYST",
       status: "Available for opportunities",
       nav: {
         profile: "Profile",
@@ -11,7 +11,7 @@ const translations = {
         connect: "Connect",
       },
       hero: {
-        kicker: "DATA ENGINEER",
+        kicker: "DATA ENGINEER & DATA ANALYST",
         portfolio: "PORTFOLIO / 2026",
         statement: "I design the infrastructure behind decisions.",
         capabilities: "Batch. Streaming. Analytics. Production.",
@@ -142,7 +142,7 @@ const translations = {
     },
     about: {
       description:
-        "Data Engineer with hands-on experience building ETL/ELT pipelines, real-time data processing systems, and scalable data architectures using Python, Apache Spark, Kafka, Dagster, SQL, and cloud technologies. Strong backend development background with Java, Spring Boot, Python, Django, and C# .NET, experienced in designing REST APIs, data-driven applications, and production-ready software solutions.",
+        "Data Engineer and Data Analyst with hands-on experience building ETL/ELT pipelines, batch and real-time data processing systems, scalable lakehouse architectures, and analytics-ready datasets using Python, SQL, Apache Spark, Kafka, Airflow, Delta Lake, and cloud technologies. Completed the 1,000-unit Data Engineer Python program at DCI and the Basisanwendung Datenanalyse (IHK) course with distinction in the competency assessment. Experienced in data quality, governance, statistical analysis, data preparation, database querying, AI-assisted analysis, and backend development with Java and Spring Boot.",
       education: "Education",
     },
     education: {
@@ -157,9 +157,14 @@ const translations = {
           "- OOP with Java SE, C# (.NET), Python, JavaScript, PHP<br>- Web and database development, Linux systems<br>- IT project management, business processes<br>- Mathematics and MS Office for IT Processes<br>- Technical English, communication skills",
       },
       "data-engineering": {
-        title: "Data Engineering with Python (IHK Certificate)",
+        title: "Data Engineer Python",
         details:
-          "- IHK-certified professional program<br>- Data Acquisition & Integration: ETL/ELT, APIs, Web Scraping<br>- Cloud Data Engineering: AWS Glue, BigQuery, dbt Cloud<br>- Data Streams: Apache Airflow, Kafka, Spark Streaming<br>- Data Platforms: Delta Lake, Apache Iceberg, Lakehouses<br>- ML Engineering: MLflow, scikit-learn, Feature Stores<br>- Data Quality: Great Expectations, Data Lineage, Observability",
+          "- 1,000 teaching units at DCI Digital Career Institute<br>- Data Streams & Orchestration: Apache Airflow, schedules/retries, monitoring and alerting, Kafka, batch/stream processing, Apache Spark<br>- Data Lakes & Streaming Systems: lakehouses, Delta Lake, Apache Iceberg, schema evolution, partitioning, versioning, Databricks<br>- Data Quality, Governance & Monitoring: automated quality checks, validation rules, data governance, data lineage, monitoring, privacy and access concepts<br>- Machine Learning for Data Engineers: feature engineering, training data, ML pipelines, MLflow, model deployment and data-drift monitoring<br>- Key professional skills: self-development, creativity, innovation and work culture",
+      },
+      "data-analysis": {
+        title: "Fundamentals of Data Analysis (IHK)",
+        details:
+          "- 50-hour IHK certificate course<br>- Successfully completed the competency assessment with distinction<br>- Fundamentals of data analysis and understanding data<br>- Data acquisition, preparation and use<br>- Introduction to statistical data analysis<br>- Embedding data analysis and data culture in organizations<br>- Data analysis techniques and tools<br>- AI-assisted analysis and database querying<br>- Practical data analysis module",
       },
 
       toggle: "Show Details",
@@ -172,6 +177,7 @@ const translations = {
       frameworks: "Frameworks",
       tools: "Tools & Platforms",
       ai: "AI & Machine Learning",
+      "data-analytics": "Data Analytics",
       "data-engineering": "Data Engineering",
     },
 
@@ -245,7 +251,7 @@ const translations = {
     title: {
       "java-backend": "JAVA DEVELOPER",
       "full-stack": "FULL-STACK DEVELOPER",
-      ai: "AI & ML",
+      "data-analytics": "DATA ANALYTICS",
       "data-engineering": "DATA ENGINEERING",
     },
 
@@ -467,11 +473,11 @@ const translations = {
       video: "Video About Me",
       phone: "+49 163 9769764",
       pitch:
-        "Building a data platform, modernizing pipelines, or hiring a data engineer? Send the context, constraints, and desired outcome. I respond with a clear next step.",
+        "Building a data platform, modernizing pipelines, planning analytics, or hiring a data engineer or data analyst? Send the context, constraints, and desired outcome. I respond with a clear next step.",
       response_label: "RESPONSE WINDOW",
       response_time: "Usually within 24–48 hours",
       response_location:
-        "Berlin · CET/CEST · Open to data engineering opportunities",
+        "Berlin · CET/CEST · Open to data engineering and data analytics opportunities",
     },
     form: {
       name: "Your Name",
@@ -509,9 +515,9 @@ const translations = {
     // }
   },
   de: {
-    title: "Mahmoud Najmeh | Data Engineering & Full-Stack Entwickler",
+    title: "Mahmoud Najmeh | Data Engineer & Datenanalyst",
     ops: {
-      brand: "DATA ENGINEER",
+      brand: "DATA ENGINEER & DATENANALYST",
       status: "Offen für neue Möglichkeiten",
       nav: {
         profile: "Profil",
@@ -520,7 +526,7 @@ const translations = {
         connect: "Kontakt",
       },
       hero: {
-        kicker: "DATA-SYSTEMINGENIEUR",
+        kicker: "DATA ENGINEER & DATENANALYST",
         portfolio: "PORTFOLIO / 2026",
         statement: "Ich entwickle die Infrastruktur hinter Entscheidungen.",
         capabilities: "Batch. Streaming. Analytics. Produktion.",
@@ -651,7 +657,7 @@ const translations = {
     },
     about: {
       description:
-        "Data Engineer mit praktischer Erfahrung in der Entwicklung von ETL/ELT-Pipelines, Echtzeit-Datenverarbeitungssystemen und skalierbaren Datenarchitekturen unter Verwendung von Python, Apache Spark, Kafka, Dagster, SQL und Cloud-Technologien. Starker Hintergrund in der Backend-Entwicklung mit Java, Spring Boot, Python, Django und C# .NET sowie Erfahrung in der Entwicklung von REST-APIs, datengetriebenen Anwendungen und produktionsreifen Softwarelösungen.",
+        "Data Engineer und Datenanalyst mit praktischer Erfahrung im Aufbau von ETL/ELT-Pipelines, Batch- und Echtzeit-Datenverarbeitung, skalierbaren Lakehouse-Architekturen und analysebereiten Datensätzen mit Python, SQL, Apache Spark, Kafka, Airflow, Delta Lake und Cloud-Technologien. Abgeschlossen wurden das 1.000-UE-Programm Data Engineer Python bei DCI sowie die Basisanwendung Datenanalyse (IHK) mit Auszeichnung in der Kompetenzüberprüfung. Erfahrung in Datenqualität, Governance, statistischer Datenanalyse, Datenaufbereitung, Datenbankabfragen, KI-gestützter Analyse sowie Backend-Entwicklung mit Java und Spring Boot.",
       education: "Ausbildung",
     },
 
@@ -667,9 +673,14 @@ const translations = {
           "- OOP mit Java SE, C# (.NET), Python, JavaScript, PHP<br>- Web- und Datenbankentwicklung, Linux-Systeme<br>- IT-Projektmanagement, Geschäftsprozesse<br>- Mathematik und MS Office für IT-Prozesse<br>- Technisches Englisch, Kommunikationsfähigkeiten",
       },
       "data-engineering": {
-        title: "Data Engineering mit Python (IHK-Zertifikat)",
+        title: "Dateningenieur mit Python",
         details:
-          "- IHK-zertifiziertes Weiterbildungsprogramm<br>- Datenakquise & Integration: ETL/ELT, APIs, Web Scraping<br>- Cloud Data Engineering: AWS Glue, BigQuery, dbt Cloud<br>- Datenströme: Apache Airflow, Kafka, Spark Streaming<br>- Datenplattformen: Delta Lake, Apache Iceberg, Lakehouses<br>- ML Engineering: MLflow, scikit-learn, Feature Stores<br>- Datenqualität: Great Expectations, Data Lineage, Observability",
+          "- 1.000 Unterrichtseinheiten beim DCI Digital Career Institute<br>- Datenströme und -steuerung: Apache Airflow, Zeitpläne/Retry-Logik, Monitoring und Alerting, Kafka, Batch-/Streaming-Verarbeitung, Apache Spark<br>- Data Lakes und Streaming-Systeme: Lakehouses, Delta Lake, Apache Iceberg, Schema-Entwicklung, Partitionierung, Versionierung, Databricks<br>- Datenqualität, Governance und Überwachung: automatisierte Qualitätsprüfungen, Validierungsregeln, Data Governance, Data Lineage, Monitoring, Datenschutz und Zugriffskonzepte<br>- Maschinelles Lernen für Data Engineers: Feature Engineering, Trainingsdaten, ML-Pipelines, MLflow, Modellbereitstellung und Überwachung von Data Drift<br>- Berufliche Schlüsselkompetenzen: Selbst- und Kompetenzentwicklung, Kreativität, Innovation und Arbeitskultur",
+      },
+      "data-analysis": {
+        title: "Basisanwendung Datenanalyse (IHK)",
+        details:
+          "- IHK-Zertifikatslehrgang mit 50 Unterrichtsstunden<br>- Kompetenzüberprüfung erfolgreich und mit Auszeichnung abgeschlossen<br>- Grundlagen der Datenanalyse und Daten verstehen<br>- Datenbeschaffung, -aufbereitung und -nutzung<br>- Einführung in die statistische Datenanalyse<br>- Datenanalyse und Datenkultur im Unternehmen verankern<br>- Einführung in Techniken und Datenanalyse-Tools<br>- KI-gestützte Analyse und Abfragen von Datenbanken<br>- Praxismodul Datenanalyse",
       },
 
       toggle: "Details anzeigen",
@@ -682,6 +693,7 @@ const translations = {
       frameworks: "Frameworks",
       tools: "Tools & Plattformen",
       ai: "KI & Machine Learning",
+      "data-analytics": "Datenanalyse",
       "data-engineering": "Data Engineering",
     },
 
@@ -754,7 +766,7 @@ const translations = {
     title: {
       "java-backend": "JAVA-ENTWICKLER",
       "full-stack": "FULL-STACK ENTWICKLER",
-      ai: "KI & ML",
+      "data-analytics": "DATENANALYSE",
       "data-engineering": "DATA ENGINEERING",
     },
 
@@ -1018,9 +1030,9 @@ const translations = {
     // }
   },
   pl: {
-    title: "Mahmoud Najmeh | Inżynieria Danych & Programista Full-Stack",
+    title: "Mahmoud Najmeh | Inżynier Danych i Analityk Danych",
     ops: {
-      brand: "INŻYNIER DANYCH",
+      brand: "INŻYNIER DANYCH & ANALITYK DANYCH",
       status: "Otwarty na nowe możliwości",
       nav: {
         profile: "Profil",
@@ -1029,7 +1041,7 @@ const translations = {
         connect: "Kontakt",
       },
       hero: {
-        kicker: "INŻYNIER SYSTEMÓW DANYCH",
+        kicker: "INŻYNIER DANYCH & ANALITYK DANYCH",
         portfolio: "PORTFOLIO / 2026",
         statement: "Projektuję infrastrukturę stojącą za decyzjami.",
         capabilities: "Batch. Streaming. Analityka. Produkcja.",
@@ -1160,7 +1172,7 @@ const translations = {
     },
     about: {
       description:
-        "Data Engineer z praktycznym doświadczeniem w budowaniu pipeline’ów ETL/ELT, systemów przetwarzania danych w czasie rzeczywistym oraz skalowalnych architektur danych z wykorzystaniem Python, Apache Spark, Kafka, Dagster, SQL i technologii chmurowych. Silne doświadczenie w backendzie z Java, Spring Boot, Python, Django i C# .NET oraz w projektowaniu REST API, aplikacji opartych na danych i gotowych do wdrożenia rozwiązań programistycznych.",
+        "Inżynier danych i analityk danych z praktycznym doświadczeniem w budowaniu potoków ETL/ELT, przetwarzaniu wsadowym i w czasie rzeczywistym, skalowalnych architekturach lakehouse oraz przygotowywaniu danych do analiz z użyciem Python, SQL, Apache Spark, Kafka, Airflow, Delta Lake i technologii chmurowych. Ukończył program Data Engineer Python w DCI obejmujący 1000 jednostek dydaktycznych oraz kurs Basisanwendung Datenanalyse (IHK) z wyróżnieniem w ocenie kompetencji. Doświadczenie w jakości danych, governance, analizie statystycznej, przygotowaniu danych, zapytaniach do baz danych, analizie wspieranej przez AI oraz backendzie Java i Spring Boot.",
       education: "Wykształcenie",
     },
 
@@ -1176,9 +1188,14 @@ const translations = {
           "- OOP z Java SE, C# (.NET), Python, JavaScript, PHP<br>- Rozwój aplikacji webowych i baz danych, systemy Linux<br>- Zarządzanie projektami IT, procesy biznesowe<br>- Matematyka i MS Office w procesach IT<br>- Angielski techniczny, umiejętności komunikacyjne",
       },
       "data-engineering": {
-        title: "Inżynieria Danych z Pythonem (Certyfikat IHK)",
+        title: "Inżynier danych (Python)",
         details:
-          "- Certyfikowany program IHK<br>- Pozyskiwanie i integracja danych: ETL/ELT, API, Web Scraping<br>- Inżynieria danych w chmurze: AWS Glue, BigQuery, dbt Cloud<br>- Strumieniowanie danych: Apache Airflow, Kafka, Spark Streaming<br>- Platformy danych: Delta Lake, Apache Iceberg, Lakehouse<br>- ML Engineering: MLflow, scikit-learn, Feature Store<br>- Jakość danych: Great Expectations, Data Lineage, Observability",
+          "- 1000 jednostek dydaktycznych w DCI Digital Career Institute<br>- Strumienie danych i orkiestracja: Apache Airflow, harmonogramy/ponowienia, monitoring i alerty, Kafka, przetwarzanie wsadowe i strumieniowe, Apache Spark<br>- Data Lakes i systemy streamingowe: lakehouse, Delta Lake, Apache Iceberg, ewolucja schematu, partycjonowanie, wersjonowanie, Databricks<br>- Jakość danych, governance i monitoring: automatyczne kontrole jakości, reguły walidacji, data governance, data lineage, monitoring, prywatność i kontrola dostępu<br>- Machine Learning dla Data Engineerów: feature engineering, dane treningowe, pipeline ML, MLflow, wdrażanie modeli i monitoring data drift<br>- Kluczowe kompetencje zawodowe: rozwój własny, kreatywność, innowacyjność i kultura pracy",
+      },
+      "data-analysis": {
+        title: "Podstawy analizy danych (IHK)",
+        details:
+          "- 50-godzinny kurs certyfikacyjny IHK<br>- Ocena kompetencji ukończona z wyróżnieniem<br>- Podstawy analizy danych i rozumienie danych<br>- Pozyskiwanie, przygotowanie i wykorzystanie danych<br>- Wprowadzenie do statystycznej analizy danych<br>- Wdrażanie analizy danych i kultury danych w organizacji<br>- Techniki i narzędzia analizy danych<br>- Analiza wspierana przez AI i zapytania do baz danych<br>- Praktyczny moduł analizy danych",
       },
 
       toggle: "Pokaż szczegóły",
@@ -1190,7 +1207,8 @@ const translations = {
       languages: "Języki programowania",
       frameworks: "Frameworki",
       tools: "Narzędzia i platformy",
-      ai: "SI i Uczenie Maszynowe",
+      ai: "AI i uczenie maszynowe",
+      "data-analytics": "Analityka danych",
       "data-engineering": "Inżynieria Danych",
     },
 
@@ -1263,7 +1281,7 @@ const translations = {
     title: {
       "java-backend": "PROGRAMISTA JAVA",
       "full-stack": "PROGRAMISTA FULL-STACK",
-      ai: "AI & ML",
+      "data-analytics": "ANALITYKA DANYCH",
       "data-engineering": "INŻYNIERIA DANYCH",
     },
 
@@ -1527,9 +1545,9 @@ const translations = {
     // }
   },
   fr: {
-    title: "Mahmoud Najmeh | Ingénierie des Données & Développeur Full-Stack",
+    title: "Mahmoud Najmeh | Ingénieur Data & Analyste de Données",
     ops: {
-      brand: "INGÉNIEUR DATA",
+      brand: "INGÉNIEUR DATA & ANALYSTE DE DONNÉES",
       status: "Disponible pour de nouvelles opportunités",
       nav: {
         profile: "Profil",
@@ -1538,7 +1556,7 @@ const translations = {
         connect: "Contact",
       },
       hero: {
-        kicker: "INGÉNIEUR DES SYSTÈMES DE DONNÉES",
+        kicker: "INGÉNIEUR DATA & ANALYSTE DE DONNÉES",
         portfolio: "PORTFOLIO / 2026",
         statement: "Je conçois l’infrastructure qui soutient les décisions.",
         capabilities: "Batch. Streaming. Analytique. Production.",
@@ -1669,7 +1687,7 @@ const translations = {
     },
     about: {
       description:
-        "Data Engineer avec une expérience pratique dans la conception de pipelines ETL/ELT, de systèmes de traitement de données en temps réel et d’architectures de données évolutives utilisant Python, Apache Spark, Kafka, Dagster, SQL et les technologies cloud. Solide expérience en développement backend avec Java, Spring Boot, Python, Django et C# .NET, ainsi que dans la conception d’API REST, d’applications orientées données et de solutions logicielles prêtes pour la production.",
+        "Ingénieur Data et analyste de données avec une expérience pratique dans la création de pipelines ETL/ELT, le traitement batch et temps réel, les architectures lakehouse évolutives et la préparation de données prêtes pour l’analyse avec Python, SQL, Apache Spark, Kafka, Airflow, Delta Lake et les technologies cloud. Formation Data Engineer Python de 1 000 unités suivie chez DCI et cours Basisanwendung Datenanalyse (IHK) validé avec distinction à l’évaluation des compétences. Expérience en qualité des données, gouvernance, analyse statistique, préparation des données, requêtes de bases de données, analyse assistée par IA et développement backend avec Java et Spring Boot.",
       education: "Éducation",
     },
 
@@ -1685,9 +1703,14 @@ const translations = {
           "- POO avec Java SE, C# (.NET), Python, JavaScript, PHP<br>- Développement web et bases de données, systèmes Linux<br>- Gestion de projets IT, processus métier<br>- Mathématiques et MS Office pour les processus IT<br>- Anglais technique, compétences en communication",
       },
       "data-engineering": {
-        title: "Ingénierie des Données avec Python (Certificat IHK)",
+        title: "Ingénieur Data Python",
         details:
-          "- Programme certifié IHK<br>- Collecte et intégration des données : ETL/ELT, API, Web Scraping<br>- Ingénierie des données cloud : AWS Glue, BigQuery, dbt Cloud<br>- Streaming de données : Apache Airflow, Kafka, Spark Streaming<br>- Plateformes de données : Delta Lake, Apache Iceberg, Lakehouse<br>- ML Engineering : MLflow, scikit-learn, Feature Store<br>- Qualité des données : Great Expectations, Data Lineage, Observabilité",
+          "- 1 000 unités d’enseignement au DCI Digital Career Institute<br>- Flux de données et orchestration : Apache Airflow, planification/retries, monitoring et alertes, Kafka, traitement batch/streaming, Apache Spark<br>- Data Lakes et systèmes de streaming : lakehouses, Delta Lake, Apache Iceberg, évolution de schéma, partitionnement, versionnement, Databricks<br>- Qualité, gouvernance et monitoring des données : contrôles automatisés, règles de validation, gouvernance, data lineage, monitoring, protection et accès<br>- Machine Learning pour Data Engineers : feature engineering, données d’entraînement, pipelines ML, MLflow, déploiement de modèles et suivi du data drift<br>- Compétences professionnelles : développement personnel, créativité, innovation et culture de travail",
+      },
+      "data-analysis": {
+        title: "Fondamentaux de l’analyse de données (IHK)",
+        details:
+          "- Cours certifiant IHK de 50 heures<br>- Évaluation des compétences réussie avec distinction<br>- Fondamentaux de l’analyse et compréhension des données<br>- Acquisition, préparation et utilisation des données<br>- Introduction à l’analyse statistique des données<br>- Ancrage de l’analyse et de la culture des données dans l’entreprise<br>- Techniques et outils d’analyse de données<br>- Analyse assistée par IA et requêtes de bases de données<br>- Module pratique d’analyse de données",
       },
 
       toggle: "Afficher les détails",
@@ -1699,7 +1722,8 @@ const translations = {
       languages: "Langages",
       frameworks: "Frameworks",
       tools: "Outils & Plateformes",
-      ai: "IA & Apprentissage Automatique",
+      ai: "IA & Machine Learning",
+      "data-analytics": "Analyse de données",
       "data-engineering": "Ingénierie des Données",
     },
 
@@ -1772,7 +1796,7 @@ const translations = {
     title: {
       "java-backend": "DÉVELOPPEUR JAVA",
       "full-stack": "DÉVELOPPEUR FULL-STACK",
-      ai: "IA & ML",
+      "data-analytics": "ANALYSE DE DONNÉES",
       "data-engineering": "INGÉNIERIE DES DONNÉES",
     },
 
@@ -2037,9 +2061,9 @@ const translations = {
     // }
   },
   tr: {
-    title: "Mahmoud Najmeh | Full-Stack Geliştirici",
+    title: "Mahmoud Najmeh | Veri Mühendisi & Veri Analisti",
     ops: {
-      brand: "VERİ MÜHENDİSİ",
+      brand: "VERİ MÜHENDİSİ & VERİ ANALİSTİ",
       status: "Yeni fırsatlara açığım",
       nav: {
         profile: "Profil",
@@ -2048,7 +2072,7 @@ const translations = {
         connect: "İletişim",
       },
       hero: {
-        kicker: "VERİ SİSTEMLERİ MÜHENDİSİ",
+        kicker: "VERİ MÜHENDİSİ & VERİ ANALİSTİ",
         portfolio: "PORTFÖY / 2026",
         statement: "Kararların arkasındaki altyapıyı tasarlıyorum.",
         capabilities: "Toplu işlem. Akış. Analitik. Üretim.",
@@ -2179,7 +2203,7 @@ const translations = {
     },
     about: {
       description:
-        "Python, Apache Spark, Kafka, Dagster, SQL ve bulut teknolojilerini kullanarak ETL/ELT pipeline'ları, gerçek zamanlı veri işleme sistemleri ve ölçeklenebilir veri mimarileri geliştirme konusunda uygulamalı deneyime sahip bir Data Engineer. Java, Spring Boot, Python, Django ve C# .NET ile güçlü backend geliştirme geçmişine sahip olup REST API'leri, veri odaklı uygulamalar ve üretime hazır yazılım çözümleri geliştirme konusunda deneyimlidir.",
+        "Python, SQL, Apache Spark, Kafka, Airflow, Delta Lake ve bulut teknolojileriyle ETL/ELT hatları, toplu ve gerçek zamanlı veri işleme sistemleri, ölçeklenebilir lakehouse mimarileri ve analize hazır veri kümeleri geliştirme konusunda uygulamalı deneyime sahip Veri Mühendisi ve Veri Analisti. DCI’de 1.000 eğitim birimlik Data Engineer Python programını ve yetkinlik değerlendirmesinde üstün başarıyla Basisanwendung Datenanalyse (IHK) kursunu tamamladı. Veri kalitesi, yönetişim, istatistiksel analiz, veri hazırlama, veritabanı sorgulama, yapay zekâ destekli analiz ve Java/Spring Boot backend geliştirme deneyimine sahiptir.",
       education: "Eğitim",
     },
 
@@ -2195,9 +2219,14 @@ const translations = {
           "- Java SE, C# (.NET), Python, JavaScript, PHP ile OOP<br>- Web ve veritabanı geliştirme, Linux sistemleri<br>- BT proje yönetimi, iş süreçleri<br>- BT süreçleri için Matematik ve MS Office<br>- Teknik İngilizce, iletişim becerileri",
       },
       "data-engineering": {
-        title: "Python ile Veri Mühendisliği (IHK Sertifikası)",
+        title: "Python Veri Mühendisi",
         details:
-          "- IHK sertifikalı program<br>- Veri toplama ve entegrasyon: ETL/ELT, API, Web Scraping<br>- Bulut veri mühendisliği: AWS Glue, BigQuery, dbt Cloud<br>- Veri akışı: Apache Airflow, Kafka, Spark Streaming<br>- Veri platformları: Delta Lake, Apache Iceberg, Lakehouse<br>- ML Engineering: MLflow, scikit-learn, Feature Store<br>- Veri kalitesi: Great Expectations, Data Lineage, Observability",
+          "- DCI Digital Career Institute’ta 1.000 eğitim birimi<br>- Veri akışları ve orkestrasyon: Apache Airflow, zamanlama/yeniden deneme, izleme ve uyarılar, Kafka, toplu/akış işleme, Apache Spark<br>- Data Lake ve streaming sistemleri: lakehouse, Delta Lake, Apache Iceberg, şema evrimi, bölümleme, sürümleme, Databricks<br>- Veri kalitesi, yönetişim ve izleme: otomatik kalite kontrolleri, doğrulama kuralları, data governance, data lineage, izleme, gizlilik ve erişim kavramları<br>- Data Engineerlar için Machine Learning: feature engineering, eğitim verisi, ML pipeline’ları, MLflow, model dağıtımı ve data drift izleme<br>- Temel mesleki beceriler: kişisel gelişim, yaratıcılık, inovasyon ve çalışma kültürü",
+      },
+      "data-analysis": {
+        title: "Veri Analizi Temelleri (IHK)",
+        details:
+          "- 50 saatlik IHK sertifika kursu<br>- Yetkinlik değerlendirmesi üstün başarıyla tamamlandı<br>- Veri analizinin temelleri ve veriyi anlama<br>- Veri edinme, hazırlama ve kullanma<br>- İstatistiksel veri analizine giriş<br>- Kurumlarda veri analizi ve veri kültürünün yerleştirilmesi<br>- Veri analizi teknikleri ve araçları<br>- Yapay zekâ destekli analiz ve veritabanı sorgulama<br>- Uygulamalı veri analizi modülü",
       },
 
       toggle: "Detayları Göster",
@@ -2209,7 +2238,8 @@ const translations = {
       languages: "Programlama Dilleri",
       frameworks: "Çerçeveler",
       tools: "Araçlar ve Platformlar",
-      ai: "Yapay Zeka ve Makine Öğrenimi",
+      ai: "Yapay Zekâ & Makine Öğrenmesi",
+      "data-analytics": "Veri Analitiği",
       "data-engineering": "Veri Mühendisliği",
     },
 
@@ -2281,7 +2311,7 @@ const translations = {
     title: {
       "java-backend": "JAVA GELİŞTİRİCİ",
       "full-stack": "FULL-STACK GELİŞTİRİCİ",
-      ai: "YAPAY ZEKA & ML",
+      "data-analytics": "VERİ ANALİTİĞİ",
       "data-engineering": "VERİ MÜHENDİSLİĞİ",
     },
 
@@ -2547,7 +2577,7 @@ const translations = {
   ru: {
     title: "Махмуд Наджмех | Инженерия данных & Full-Stack разработчик",
     ops: {
-      brand: "ИНЖЕНЕР ДАННЫХ",
+      brand: "ИНЖЕНЕР ДАННЫХ & АНАЛИТИК ДАННЫХ",
       status: "Открыт для новых возможностей",
       nav: {
         profile: "Профиль",
@@ -2556,7 +2586,7 @@ const translations = {
         connect: "Связаться",
       },
       hero: {
-        kicker: "ИНЖЕНЕР СИСТЕМ ДАННЫХ",
+        kicker: "ИНЖЕНЕР ДАННЫХ & АНАЛИТИК ДАННЫХ",
         portfolio: "ПОРТФОЛИО / 2026",
         statement: "Я проектирую инфраструктуру, на которой строятся решения.",
         capabilities: "Пакетная обработка. Потоки. Аналитика. Продакшен.",
@@ -2703,9 +2733,14 @@ const translations = {
           "- ООП с Java SE, C# (.NET), Python, JavaScript, PHP<br>- Веб-разработка и базы данных, Linux-системы<br>- Управление IT-проектами, бизнес-процессы<br>- Математика и MS Office для IT-процессов<br>- Технический английский, коммуникативные навыки",
       },
       "data-engineering": {
-        title: "Инженерия данных на Python (Сертификат IHK)",
+        title: "Инженер данных на Python",
         details:
-          "- Программа с сертификатом IHK<br>- Сбор и интеграция данных: ETL/ELT, API, Web Scraping<br>- Облачные платформы данных: AWS Glue, BigQuery, dbt Cloud<br>- Потоки данных: Apache Airflow, Kafka, Spark Streaming<br>- Платформы данных: Delta Lake, Apache Iceberg, Lakehouse<br>- ML Engineering: MLflow, scikit-learn, Feature Store<br>- Качество данных: Great Expectations, Data Lineage, Observability",
+          "- 1000 учебных единиц в DCI Digital Career Institute<br>- Потоки данных и оркестрация: Apache Airflow, расписания/retries, мониторинг и оповещения, Kafka, пакетная/потоковая обработка, Apache Spark<br>- Data Lakes и потоковые системы: lakehouse, Delta Lake, Apache Iceberg, эволюция схем, партиционирование, версионирование, Databricks<br>- Качество данных, governance и мониторинг: автоматические проверки качества, правила валидации, data governance, data lineage, мониторинг, конфиденциальность и доступ<br>- Machine Learning для Data Engineers: feature engineering, подготовка обучающих данных, ML-пайплайны, MLflow, развертывание моделей и мониторинг data drift<br>- Ключевые профессиональные навыки: саморазвитие, креативность, инновации и культура работы",
+      },
+      "data-analysis": {
+        title: "Основы анализа данных (IHK)",
+        details:
+          "- 50-часовой сертификационный курс IHK<br>- Проверка компетенций пройдена с отличием<br>- Основы анализа данных и понимание данных<br>- Получение, подготовка и использование данных<br>- Введение в статистический анализ данных<br>- Внедрение анализа данных и культуры данных в организации<br>- Техники и инструменты анализа данных<br>- Анализ с поддержкой ИИ и запросы к базам данных<br>- Практический модуль анализа данных",
       },
 
       toggle: "Показать детали",
@@ -2718,6 +2753,7 @@ const translations = {
       frameworks: "Фреймворки",
       tools: "Инструменты и платформы",
       ai: "ИИ и машинное обучение",
+      "data-analytics": "Аналитика данных",
       "data-engineering": "Инженерия данных",
     },
 
@@ -2789,7 +2825,7 @@ const translations = {
     title: {
       "java-backend": "JAVA РАЗРАБОТЧИК",
       "full-stack": "FULL-STACK РАЗРАБОТЧИК",
-      ai: "ИИ & ML",
+      "data-analytics": "АНАЛИТИКА ДАННЫХ",
       "data-engineering": "ИНЖЕНЕРИЯ ДАННЫХ",
     },
 
@@ -3056,7 +3092,7 @@ const translations = {
   ar: {
     title: "محمود نجمة | هندسة البيانات & مطور فول ستاك",
     ops: {
-      brand: "مهندس بيانات",
+      brand: "مهندس بيانات ومحلل بيانات",
       status: "متاح لفرص جديدة",
       nav: {
         profile: "الملف الشخصي",
@@ -3065,7 +3101,7 @@ const translations = {
         connect: "تواصل",
       },
       hero: {
-        kicker: "مهندس أنظمة البيانات",
+        kicker: "مهندس بيانات ومحلل بيانات",
         portfolio: "معرض الأعمال / 2026",
         statement: "أصمم البنية التحتية التي تقف خلف القرارات.",
         capabilities: "المعالجة الدفعية. التدفق. التحليلات. الإنتاج.",
@@ -3196,7 +3232,7 @@ const translations = {
     },
     about: {
       description:
-        "مهندس بيانات يمتلك خبرة عملية في بناء خطوط ETL/ELT وأنظمة معالجة البيانات في الوقت الفعلي وهندسات البيانات القابلة للتوسع باستخدام Python وApache Spark وKafka وDagster وSQL وتقنيات الحوسبة السحابية. يمتلك خلفية قوية في تطوير الـ Backend باستخدام Java وSpring Boot وPython وDjango وC# .NET، مع خبرة في تصميم واجهات REST API والتطبيقات المعتمدة على البيانات والحلول البرمجية الجاهزة للإنتاج.",
+        "مهندس بيانات ومحلل بيانات مع خبرة عملية في بناء خطوط ETL/ELT، ومعالجة البيانات الدفعية والفورية، وهندسات Lakehouse القابلة للتوسع، وتجهيز بيانات جاهزة للتحليل باستخدام Python وSQL وApache Spark وKafka وAirflow وDelta Lake وتقنيات السحابة. أكمل برنامج Data Engineer Python لدى DCI بواقع 1000 وحدة تعليمية، ودورة Basisanwendung Datenanalyse (IHK) مع تميّز في اختبار الكفاءة. لديه خبرة في جودة البيانات والحوكمة والتحليل الإحصائي وتجهيز البيانات واستعلام قواعد البيانات والتحليل المدعوم بالذكاء الاصطناعي، إضافة إلى تطوير الـ Backend باستخدام Java وSpring Boot.",
       education: "التعليم",
     },
     education: {
@@ -3211,9 +3247,14 @@ const translations = {
           "- البرمجة الكائنية OOP باستخدام Java SE، C# (.NET)، Python، JavaScript، PHP<br>- تطوير الويب وقواعد البيانات، أنظمة Linux<br>- إدارة مشاريع تقنية المعلومات، العمليات التجارية<br>- الرياضيات وMS Office لعمليات تقنية المعلومات<br>- الإنجليزية التقنية، مهارات التواصل",
       },
       "data-engineering": {
-        title: "هندسة البيانات باستخدام Python (شهادة IHK)",
+        title: "مهندس بيانات باستخدام بايثون",
         details:
-          "- برنامج معتمد بشهادة IHK<br>- جمع البيانات ودمجها: ETL/ELT، API، Web Scraping<br>- منصات البيانات السحابية: AWS Glue، BigQuery، dbt Cloud<br>- تدفقات البيانات: Apache Airflow، Kafka، Spark Streaming<br>- منصات البيانات: Delta Lake، Apache Iceberg، Lakehouse<br>- هندسة ML: \u202BMLflow، scikit-learn، Feature Store\u202C<br>- جودة البيانات: Great Expectations، Data Lineage، Observability",
+          "- 1000 وحدة تعليمية في DCI Digital Career Institute<br>- تدفقات البيانات والتنسيق: Apache Airflow، الجداول وإعادة المحاولة، المراقبة والتنبيهات، Kafka، المعالجة الدفعية والمتدفقة، Apache Spark<br>- بحيرات البيانات وأنظمة التدفق: Lakehouse، Delta Lake، Apache Iceberg، تطور المخطط، التقسيم، الإصدارات، Databricks<br>- جودة البيانات والحوكمة والمراقبة: فحوص جودة آلية، قواعد التحقق، Data Governance، Data Lineage، المراقبة، حماية البيانات ومفاهيم الوصول<br>- التعلم الآلي لمهندسي البيانات: Feature Engineering، إعداد بيانات التدريب، ML Pipelines، MLflow، نشر النماذج ومراقبة Data Drift<br>- المهارات المهنية الأساسية: تطوير الذات والكفاءات، الإبداع، الابتكار وثقافة العمل",
+      },
+      "data-analysis": {
+        title: "أساسيات تحليل البيانات (IHK)",
+        details:
+          "- دورة شهادة IHK بواقع 50 ساعة دراسية<br>- اجتياز اختبار الكفاءة بنجاح وبتميّز<br>- أساسيات تحليل البيانات وفهم البيانات<br>- جمع البيانات وتجهيزها واستخدامها<br>- مقدمة في التحليل الإحصائي للبيانات<br>- ترسيخ تحليل البيانات وثقافة البيانات في المؤسسات<br>- تقنيات وأدوات تحليل البيانات<br>- التحليل المدعوم بالذكاء الاصطناعي واستعلام قواعد البيانات<br>- وحدة تطبيقية في تحليل البيانات",
       },
       toggle: "إظهار التفاصيل",
       toggleHide: "إخفاء التفاصيل",
@@ -3224,6 +3265,7 @@ const translations = {
       frameworks: "إطارات العمل",
       tools: "الأدوات والمنصات",
       ai: "الذكاء الاصطناعي والتعلم الآلي",
+      "data-analytics": "تحليل البيانات",
       "data-engineering": "هندسة البيانات",
     },
     tech: {
@@ -3294,7 +3336,7 @@ const translations = {
     title: {
       "java-backend": "مبرمج جافا",
       "full-stack": "مهندس برمجيات فول ستاك",
-      ai: "مطور الذكاء الاصطناعي والتعلم الآلي",
+      "data-analytics": "تحليل البيانات",
       "data-engineering": "هندسة البيانات",
     },
     services: {
@@ -3550,7 +3592,7 @@ const translations = {
   he: {
     title: "מחמוד נג'מה | הנדסת נתונים & מפתח Full-Stack",
     ops: {
-      brand: "מהנדס נתונים",
+      brand: "מהנדס נתונים ואנליסט נתונים",
       status: "זמין להזדמנויות חדשות",
       nav: {
         profile: "פרופיל",
@@ -3559,7 +3601,7 @@ const translations = {
         connect: "יצירת קשר",
       },
       hero: {
-        kicker: "מהנדס מערכות נתונים",
+        kicker: "מהנדס נתונים ואנליסט נתונים",
         portfolio: "תיק עבודות / 2026",
         statement: "אני מתכנן את התשתית שמאחורי ההחלטות.",
         capabilities: "אצווה. סטרימינג. אנליטיקה. ייצור.",
@@ -3690,7 +3732,7 @@ const translations = {
     },
     about: {
       description:
-        "מהנדס נתונים בעל ניסיון מעשי בבניית צינורות ETL/ELT, מערכות עיבוד נתונים בזמן אמת וארכיטקטורות נתונים ניתנות להרחבה באמצעות Python, Apache Spark, Kafka, Dagster, SQL וטכנולוגיות ענן. בעל רקע חזק בפיתוח Backend עם Java, Spring Boot, Python, Django ו-C# .NET, וניסיון בתכנון REST APIs, יישומים מונחי נתונים ופתרונות תוכנה מוכנים לייצור.",
+        "מהנדס נתונים ואנליסט נתונים עם ניסיון מעשי בבניית תהליכי ETL/ELT, עיבוד אצווה ובזמן אמת, ארכיטקטורות Lakehouse ניתנות להרחבה והכנת נתונים לניתוח באמצעות Python, SQL, Apache Spark, Kafka, Airflow, Delta Lake וטכנולוגיות ענן. השלים את תוכנית Data Engineer Python של DCI בהיקף 1,000 יחידות לימוד ואת הקורס Basisanwendung Datenanalyse (IHK) בהצטיינות במבחן הכשירות. בעל ניסיון באיכות נתונים, ממשל נתונים, ניתוח סטטיסטי, הכנת נתונים, שאילתות מסדי נתונים, ניתוח בסיוע AI ופיתוח Backend עם Java ו-Spring Boot.",
       education: "השכלה",
     },
     education: {
@@ -3705,9 +3747,14 @@ const translations = {
           "- OOP עם Java SE, C# (.NET), Python, JavaScript, PHP<br>- פיתוח web ומסדי נתונים, מערכות Linux<br>- ניהול פרויקטי IT, תהליכים עסקיים<br>- מתמטיקה ו-MS Office לתהליכי IT<br>- אנגלית טכנית, כישורי תקשורת",
       },
       "data-engineering": {
-        title: "Data Engineering עם Python (IHK מוסמך)",
+        title: "מהנדס נתונים ב-Python",
         details:
-          "- תוכנית מוסמכת עם IHK<br>- איסוף ואינטגרציית נתונים: ETL/ELT, API, Web Scraping<br>- פלטפורמות נתונים בענן: AWS Glue, BigQuery, dbt Cloud<br>- זרימות נתונים: Apache Airflow, Kafka, Spark Streaming<br>- פלטפורמות Data Lakehouse: Delta Lake, Apache Iceberg<br>- ML Engineering: MLflow, scikit-learn, Feature Store<br>- איכות נתונים: Great Expectations, Data Lineage, Observability",
+          "- 1,000 יחידות לימוד ב-DCI Digital Career Institute<br>- זרמי נתונים ותזמור: Apache Airflow, תזמון/retries, ניטור והתראות, Kafka, עיבוד אצווה וזרימה, Apache Spark<br>- Data Lakes ומערכות streaming: lakehouse, Delta Lake, Apache Iceberg, התפתחות סכמות, חלוקה למחיצות, ניהול גרסאות, Databricks<br>- איכות נתונים, ממשל וניטור: בדיקות איכות אוטומטיות, כללי ולידציה, Data Governance, Data Lineage, ניטור, פרטיות והרשאות גישה<br>- Machine Learning ל-Data Engineers: feature engineering, הכנת נתוני אימון, ML pipelines, MLflow, פריסת מודלים וניטור data drift<br>- מיומנויות מקצועיות: פיתוח עצמי, יצירתיות, חדשנות ותרבות עבודה",
+      },
+      "data-analysis": {
+        title: "יסודות ניתוח נתונים (IHK)",
+        details:
+          "- קורס תעודה של IHK בהיקף 50 שעות<br>- מבחן הכשירות הושלם בהצלחה ובהצטיינות<br>- יסודות ניתוח נתונים והבנת נתונים<br>- איסוף, הכנה ושימוש בנתונים<br>- מבוא לניתוח נתונים סטטיסטי<br>- הטמעת ניתוח נתונים ותרבות נתונים בארגון<br>- טכניקות וכלים לניתוח נתונים<br>- ניתוח בסיוע AI ושאילתות מסדי נתונים<br>- מודול מעשי לניתוח נתונים",
       },
       toggle: "הצג פרטים",
       toggleHide: "הסתר פרטים",
@@ -3717,7 +3764,8 @@ const translations = {
       languages: "שפות תכנות",
       frameworks: "Frameworks",
       tools: "כלים ופלטפורמות",
-      ai: "בינה מלאכותית ולמידת מכונה",
+      ai: "AI ולמידת מכונה",
+      "data-analytics": "ניתוח נתונים",
       "data-engineering": "Data Engineering",
     },
     tech: {
@@ -3788,7 +3836,7 @@ const translations = {
     title: {
       "java-backend": "מפתח JAVA",
       "full-stack": "מפתח FULL-STACK",
-      ai: "מפתח בינה מלאכותית ולמידת מכונה",
+      "data-analytics": "ניתוח נתונים",
       "data-engineering": "Data Engineering",
     },
     services: {
@@ -4049,12 +4097,19 @@ const translations = {
 
 const cvSkillsTranslations = {
   en: {
+    "data-analytics": "Data Analytics",
     "processing-streaming": "Processing & Streaming",
     orchestration: "Orchestration",
     "programming-backend": "Programming & Backend",
     "databases-cloud": "Databases & Cloud",
     "devops-quality": "DevOps & Quality",
     items: {
+      "data-analysis-fundamentals": "Data analysis fundamentals",
+      "data-preparation": "Data preparation",
+      "statistical-analysis": "Statistical analysis",
+      "database-querying": "Database querying",
+      "ai-assisted-analysis": "AI-assisted analysis",
+      "data-culture": "Data culture",
       "batch-streaming": "Batch and streaming pipelines",
       "data-modelling": "Data modelling",
       "data-lakes": "Data lakes",
@@ -4067,12 +4122,19 @@ const cvSkillsTranslations = {
     },
   },
   de: {
+    "data-analytics": "Datenanalyse",
     "processing-streaming": "Verarbeitung & Streaming",
     orchestration: "Orchestrierung",
     "programming-backend": "Programmierung & Backend",
     "databases-cloud": "Datenbanken & Cloud",
     "devops-quality": "DevOps & Qualität",
     items: {
+      "data-analysis-fundamentals": "Grundlagen der Datenanalyse",
+      "data-preparation": "Datenaufbereitung",
+      "statistical-analysis": "Statistische Datenanalyse",
+      "database-querying": "Datenbankabfragen",
+      "ai-assisted-analysis": "KI-gestützte Analyse",
+      "data-culture": "Datenkultur",
       "batch-streaming": "Batch- und Streaming-Pipelines",
       "data-modelling": "Datenmodellierung",
       "data-lakes": "Data Lakes",
@@ -4085,12 +4147,19 @@ const cvSkillsTranslations = {
     },
   },
   pl: {
+    "data-analytics": "Analityka danych",
     "processing-streaming": "Przetwarzanie i streaming",
     orchestration: "Orkiestracja",
     "programming-backend": "Programowanie i backend",
     "databases-cloud": "Bazy danych i chmura",
     "devops-quality": "DevOps i jakość",
     items: {
+      "data-analysis-fundamentals": "Podstawy analizy danych",
+      "data-preparation": "Przygotowanie danych",
+      "statistical-analysis": "Analiza statystyczna",
+      "database-querying": "Zapytania do baz danych",
+      "ai-assisted-analysis": "Analiza wspierana przez AI",
+      "data-culture": "Kultura danych",
       "batch-streaming": "Potoki wsadowe i strumieniowe",
       "data-modelling": "Modelowanie danych",
       "data-lakes": "Jeziora danych",
@@ -4103,12 +4172,19 @@ const cvSkillsTranslations = {
     },
   },
   fr: {
+    "data-analytics": "Analyse de données",
     "processing-streaming": "Traitement et streaming",
     orchestration: "Orchestration",
     "programming-backend": "Programmation et backend",
     "databases-cloud": "Bases de données et cloud",
     "devops-quality": "DevOps et qualité",
     items: {
+      "data-analysis-fundamentals": "Fondamentaux de l’analyse de données",
+      "data-preparation": "Préparation des données",
+      "statistical-analysis": "Analyse statistique",
+      "database-querying": "Requêtes de bases de données",
+      "ai-assisted-analysis": "Analyse assistée par IA",
+      "data-culture": "Culture des données",
       "batch-streaming": "Pipelines batch et streaming",
       "data-modelling": "Modélisation des données",
       "data-lakes": "Lacs de données",
@@ -4121,12 +4197,19 @@ const cvSkillsTranslations = {
     },
   },
   tr: {
+    "data-analytics": "Veri Analitiği",
     "processing-streaming": "İşleme ve Akış",
     orchestration: "Orkestrasyon",
     "programming-backend": "Programlama ve Backend",
     "databases-cloud": "Veritabanları ve Bulut",
     "devops-quality": "DevOps ve Kalite",
     items: {
+      "data-analysis-fundamentals": "Veri analizi temelleri",
+      "data-preparation": "Veri hazırlama",
+      "statistical-analysis": "İstatistiksel analiz",
+      "database-querying": "Veritabanı sorgulama",
+      "ai-assisted-analysis": "Yapay zekâ destekli analiz",
+      "data-culture": "Veri kültürü",
       "batch-streaming": "Toplu ve akış veri hatları",
       "data-modelling": "Veri modelleme",
       "data-lakes": "Veri gölleri",
@@ -4139,12 +4222,19 @@ const cvSkillsTranslations = {
     },
   },
   ru: {
+    "data-analytics": "Аналитика данных",
     "processing-streaming": "Обработка и потоковые данные",
     orchestration: "Оркестрация",
     "programming-backend": "Программирование и бэкенд",
     "databases-cloud": "Базы данных и облако",
     "devops-quality": "DevOps и качество",
     items: {
+      "data-analysis-fundamentals": "Основы анализа данных",
+      "data-preparation": "Подготовка данных",
+      "statistical-analysis": "Статистический анализ",
+      "database-querying": "Запросы к базам данных",
+      "ai-assisted-analysis": "Анализ с поддержкой ИИ",
+      "data-culture": "Культура данных",
       "batch-streaming": "Пакетные и потоковые конвейеры",
       "data-modelling": "Моделирование данных",
       "data-lakes": "Озёра данных",
@@ -4157,12 +4247,19 @@ const cvSkillsTranslations = {
     },
   },
   ar: {
+    "data-analytics": "تحليل البيانات",
     "processing-streaming": "المعالجة والتدفق",
     orchestration: "التنسيق",
     "programming-backend": "البرمجة والواجهة الخلفية",
     "databases-cloud": "قواعد البيانات والسحابة",
     "devops-quality": "DevOps والجودة",
     items: {
+      "data-analysis-fundamentals": "أساسيات تحليل البيانات",
+      "data-preparation": "تجهيز البيانات",
+      "statistical-analysis": "التحليل الإحصائي",
+      "database-querying": "استعلام قواعد البيانات",
+      "ai-assisted-analysis": "التحليل المدعوم بالذكاء الاصطناعي",
+      "data-culture": "ثقافة البيانات",
       "batch-streaming": "خطوط البيانات الدفعية والمتدفقة",
       "data-modelling": "نمذجة البيانات",
       "data-lakes": "بحيرات البيانات",
@@ -4175,12 +4272,19 @@ const cvSkillsTranslations = {
     },
   },
   he: {
+    "data-analytics": "ניתוח נתונים",
     "processing-streaming": "עיבוד והזרמה",
     orchestration: "תזמור",
     "programming-backend": "תכנות וצד שרת",
     "databases-cloud": "מסדי נתונים וענן",
     "devops-quality": "DevOps ואיכות",
     items: {
+      "data-analysis-fundamentals": "יסודות ניתוח נתונים",
+      "data-preparation": "הכנת נתונים",
+      "statistical-analysis": "ניתוח סטטיסטי",
+      "database-querying": "שאילתות מסדי נתונים",
+      "ai-assisted-analysis": "ניתוח בסיוע AI",
+      "data-culture": "תרבות נתונים",
       "batch-streaming": "צינורות אצווה והזרמה",
       "data-modelling": "מידול נתונים",
       "data-lakes": "אגמי נתונים",
@@ -4199,14 +4303,14 @@ Object.entries(cvSkillsTranslations).forEach(([lang, skillLabels]) => {
 });
 
 const pageTitles = {
-  en: "Mahmoud Najmeh | Data Engineer",
-  de: "Mahmoud Najmeh | Data Engineer",
-  pl: "Mahmoud Najmeh | Inżynier danych",
-  fr: "Mahmoud Najmeh | Ingénieur Data",
-  tr: "Mahmoud Najmeh | Veri Mühendisi",
-  ru: "Махмуд Наджмех | Инженер данных",
-  ar: "محمود نجمة | مهندس بيانات",
-  he: "מחמוד נג'מה | מהנדס נתונים",
+  en: "Mahmoud Najmeh | Data Engineer & Data Analyst",
+  de: "Mahmoud Najmeh | Data Engineer & Datenanalyst",
+  pl: "Mahmoud Najmeh | Inżynier Danych i Analityk Danych",
+  fr: "Mahmoud Najmeh | Ingénieur Data & Analyste de Données",
+  tr: "Mahmoud Najmeh | Veri Mühendisi & Veri Analisti",
+  ru: "Махмуд Наджмех | Инженер данных и Аналитик данных",
+  ar: "محمود نجمة | مهندس بيانات ومحلل بيانات",
+  he: "מחמוד נג'מה | מהנדס נתונים ואנליסט נתונים",
 };
 
 /**
