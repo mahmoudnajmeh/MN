@@ -4973,3 +4973,15 @@ header.hero {
         animation: none;
     }
 }
+
+@media (width < 48rem) {
+    #about .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.8rem;
+    }
+
+    #about .skills-container .skill-name {
+        hyphens: auto;
+        overflow-wrap: break-word;
+    }
+}
