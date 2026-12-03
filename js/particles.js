@@ -5,6 +5,30 @@ class ParticleBackground {
 
     init() {
         this.loadParticles();
+
+        if (!("ResizeObserver" in window)) return;
+
+        const container = document.getElementById(this.elementId);
+        const instance = window.pJSDom.find(
+            ({ pJS }) => pJS.canvas.el.parentElement === container,
+        )?.pJS;
+        if (!instance) return;
+
+        const canvas = instance.canvas;
+        new ResizeObserver(() => {
+            const ratio = canvas.pxratio || 1;
+            const width = Math.round(canvas.el.offsetWidth * ratio);
+            const height = Math.round(canvas.el.offsetHeight * ratio);
+            if (!width || !height || (canvas.el.width === width && canvas.el.height === height)) {
+                return;
+            }
+
+            canvas.w = width;
+            canvas.h = height;
+            canvas.el.width = width;
+            canvas.el.height = height;
+            instance.fn.vendors.densityAutoParticles();
+        }).observe(canvas.el);
     }
 
     loadParticles() {
@@ -37,7 +61,7 @@ class ParticleBackground {
                 events: {
                     onhover: { enable: true, mode: 'repulse' },
                     onclick: { enable: true, mode: 'push' },
-                    resize: true
+                    resize: !("ResizeObserver" in window)
                 },
                 modes: {
                     grab: { distance: 400, line_linked: { opacity: 1 } },

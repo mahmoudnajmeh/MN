@@ -4998,7 +4998,7 @@ header.hero {
     }
 }
 
-@media (width < 48rem) {
+@media (width < 48rem), (48rem <= width < 70rem) and (orientation: portrait) and (pointer: coarse) {
     .hero .profile-container {
         --portrait-size: clamp(8.25rem, 45vw, 13rem);
         --orbit-step: clamp(7px, 2.5vw, 12px);
@@ -5121,7 +5121,8 @@ header.hero {
     }
 }
 
-@media (width < 48rem) and (prefers-reduced-motion: reduce) {
+@media (width < 48rem) and (prefers-reduced-motion: reduce),
+    (48rem <= width < 70rem) and (orientation: portrait) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
     .hero .orbit {
         animation-play-state: paused !important;
     }
@@ -5150,5 +5151,30 @@ header.hero {
 
     #about .education-list .toggle-details::before {
         display: none;
+    }
+}
+
+
+#particles-js {
+    inset: 0;
+}
+
+#particles-js > canvas {
+    display: block;
+}
+
+@media (48rem <= width < 70rem) and (orientation: portrait) and (pointer: coarse) {
+    .hero .hero-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero .profile-container {
+        --portrait-size: clamp(13rem, 27vw, 15.625rem);
+        --orbit-step: clamp(13px, 2.3vw, 22px);
+    }
+
+    .hero .main-title {
+        font-size: clamp(3.5rem, 8.5vw, 5.25rem);
     }
 }
