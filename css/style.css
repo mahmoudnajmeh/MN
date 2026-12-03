@@ -4997,3 +4997,132 @@ header.hero {
         box-shadow: inset 0 0 0 1px var(--accent);
     }
 }
+
+@media (width < 48rem) {
+    .hero .profile-container {
+        --portrait-size: clamp(8.25rem, 45vw, 13rem);
+        --orbit-step: clamp(7px, 2.5vw, 12px);
+        width: var(--portrait-size);
+        height: var(--portrait-size);
+        transform: none;
+        margin-block: calc(6 * var(--orbit-step) + 0.6rem);
+    }
+
+    .hero .orbit {
+        --orbit-offset: calc(var(--orbit-index) * var(--orbit-step));
+        top: calc(-1 * var(--orbit-offset));
+        left: calc(-1 * var(--orbit-offset));
+        width: calc(100% + 2 * var(--orbit-offset));
+        height: calc(100% + 2 * var(--orbit-offset));
+        opacity: 1;
+        animation-duration: 24s;
+        animation-delay: calc(-4s * var(--orbit-index));
+        animation-direction: normal;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero .orbit.java {
+        --orbit-index: 1;
+    }
+
+    .hero .orbit.python {
+        --orbit-index: 2;
+    }
+
+    .hero .orbit.csharp {
+        --orbit-index: 3;
+    }
+
+    .hero .orbit.javascript {
+        --orbit-index: 4;
+    }
+
+    .hero .orbit.sql {
+        --orbit-index: 5;
+    }
+
+    .hero .orbit.spring {
+        --orbit-index: 6;
+    }
+
+    .hero .orbit .label-wrapper {
+        top: 0;
+        width: max-content;
+        height: 0;
+    }
+
+    .hero .orbit .label-wrapper span {
+        position: relative;
+        display: block;
+        top: auto;
+        left: auto;
+        transform: translateY(-50%);
+        max-width: none;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: clamp(0.65rem, 2.7vw, 0.8rem);
+        letter-spacing: 0.05em;
+        line-height: 1.15;
+        text-shadow: 0 0 8px currentColor;
+        animation: none;
+        transition: none;
+    }
+
+    .hero .main-title {
+        font-size: clamp(1.95rem, 10vw, 3.8rem);
+        line-height: 1.08;
+    }
+
+    .hero .dynamic-title,
+    .hero .title-mask,
+    .hero .title-segment {
+        height: 3.5rem;
+    }
+
+    .hero .title-segment {
+        font-size: clamp(0.75rem, 3.2vw, 1rem);
+        line-height: 1.2;
+    }
+}
+
+@media (width < 48rem) and (max-height: 28rem) {
+    .hero .profile-container {
+        --portrait-size: clamp(5.5rem, 25svh, 8rem);
+        --orbit-step: clamp(5px, 1.5svh, 7px);
+    }
+
+    .hero .main-title {
+        font-size: clamp(1.75rem, 8svh, 2.5rem);
+    }
+}
+
+@media (32rem <= width < 48rem) and (max-height: 28rem) {
+    .hero .hero-content {
+        display: grid;
+        width: 100%;
+        grid-template-columns: auto minmax(0, 1fr);
+        justify-items: center;
+        column-gap: 0.75rem;
+    }
+
+    .hero .profile-container {
+        grid-row: span 2;
+        margin-inline: calc(6 * var(--orbit-step) + 1.8rem);
+    }
+
+    .hero .title-container {
+        align-self: end;
+    }
+
+    .hero .hero-explore {
+        align-self: start;
+    }
+}
+
+@media (width < 48rem) and (prefers-reduced-motion: reduce) {
+    .hero .orbit {
+        animation-play-state: paused !important;
+    }
+}
