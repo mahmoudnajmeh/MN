@@ -41,6 +41,56 @@ if (
   });
 })();
 
+function keepTabletViewportSized() {
+  const viewport = document.querySelector('meta[name="viewport"]');
+  const portraitWidth = Math.min(screen.width, screen.height);
+
+  if (
+    !viewport ||
+    navigator.maxTouchPoints < 2 ||
+    portraitWidth < 700 ||
+    portraitWidth >= 1120
+  ) {
+    return;
+  }
+
+  const originalContent = viewport.content;
+  const portraitContent = originalContent.replace(
+    "width=device-width",
+    `width=${portraitWidth}`,
+  );
+  let resizeTimer;
+
+  function updateViewport() {
+    const angle = window.orientation;
+    const isPortrait = typeof angle === "number"
+      ? angle % 180 === 0
+      : screen.orientation?.type.startsWith("portrait");
+
+    if (isPortrait === false && viewport.content === portraitContent) {
+      viewport.content = originalContent;
+    } else if (
+      isPortrait &&
+      document.documentElement.clientWidth > portraitWidth + 8 &&
+      viewport.content !== portraitContent
+    ) {
+      viewport.content = portraitContent;
+    }
+  }
+
+  function scheduleViewportUpdate() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateViewport, 350);
+  }
+
+  window.addEventListener("orientationchange", scheduleViewportUpdate);
+  window.addEventListener("resize", scheduleViewportUpdate);
+  screen.orientation?.addEventListener("change", scheduleViewportUpdate);
+  scheduleViewportUpdate();
+}
+
+keepTabletViewportSized();
+
 function getUrlParameter(name) {
   const urlParams = new URLSearchParams(window.location.search);
   return urlParams.get(name);
