@@ -42,50 +42,52 @@ if (
 })();
 
 function keepTabletViewportSized() {
-  const viewport = document.querySelector('meta[name="viewport"]');
-  const portraitWidth = Math.min(screen.width, screen.height);
+  const screenWidth = Math.min(screen.width, screen.height);
 
-  if (
-    !viewport ||
-    navigator.maxTouchPoints < 2 ||
-    portraitWidth < 700 ||
-    portraitWidth >= 1120
-  ) {
+  if (navigator.maxTouchPoints < 2 || screenWidth < 700 || screenWidth >= 1200) {
     return;
   }
 
-  const originalContent = viewport.content;
-  const portraitContent = originalContent.replace(
-    "width=device-width",
-    `width=${portraitWidth}`,
-  );
+  const root = document.documentElement;
+  const visual = window.visualViewport;
   let resizeTimer;
 
   function updateViewport() {
     const angle = window.orientation;
-    const isPortrait = typeof angle === "number"
+    const screenIsPortrait = typeof angle === "number"
       ? angle % 180 === 0
       : screen.orientation?.type.startsWith("portrait");
+    const viewportIsPortrait = visual && visual.height > visual.width;
+    const width = Math.min(
+      screenWidth,
+      Math.round(visual ? visual.width * visual.scale : window.innerWidth),
+    );
 
-    if (isPortrait === false && viewport.content === portraitContent) {
-      viewport.content = originalContent;
-    } else if (
-      isPortrait &&
-      document.documentElement.clientWidth > portraitWidth + 8 &&
-      viewport.content !== portraitContent
+    if (!screenIsPortrait && !viewportIsPortrait) {
+      root.classList.remove("tablet-viewport-fit");
+      root.style.removeProperty("--tablet-available-width");
+      return;
+    }
+
+    if (
+      width > 0 &&
+      (root.classList.contains("tablet-viewport-fit") ||
+        Math.max(window.innerWidth, root.scrollWidth) > width + 8)
     ) {
-      viewport.content = portraitContent;
+      root.style.setProperty("--tablet-available-width", `${width}px`);
+      root.classList.add("tablet-viewport-fit");
     }
   }
 
   function scheduleViewportUpdate() {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(updateViewport, 350);
+    resizeTimer = setTimeout(updateViewport, 300);
   }
 
   window.addEventListener("orientationchange", scheduleViewportUpdate);
   window.addEventListener("resize", scheduleViewportUpdate);
   screen.orientation?.addEventListener("change", scheduleViewportUpdate);
+  visual?.addEventListener("resize", scheduleViewportUpdate);
   scheduleViewportUpdate();
 }
 

@@ -5178,3 +5178,68 @@ header.hero {
         font-size: clamp(3.5rem, 8.5vw, 5.25rem);
     }
 }
+
+html.tablet-viewport-fit {
+    width: var(--tablet-available-width);
+    margin-left: 0;
+    margin-right: auto;
+    overflow-x: clip;
+}
+
+.tablet-viewport-fit body {
+    width: 100%;
+    overflow-x: clip;
+}
+
+.tablet-viewport-fit .hero-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.tablet-viewport-fit .hero .main-title {
+    font-size: clamp(2rem, calc(var(--tablet-available-width) * 0.085), 5.25rem);
+}
+
+.tablet-viewport-fit .hero .profile-container {
+    --fit-portrait-size: clamp(8.25rem, calc(var(--tablet-available-width) * 0.27), 15.625rem);
+    width: var(--fit-portrait-size);
+    height: var(--fit-portrait-size);
+}
+
+.tablet-viewport-fit #about .about-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
+
+.tablet-viewport-fit #about .education-list,
+.tablet-viewport-fit #about .skills-grid,
+.tablet-viewport-fit #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.tablet-viewport-fit #about .education-list > li {
+    margin-block-end: 0;
+}
+
+.tablet-viewport-fit #about .skills-grid > .skill-category:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.tablet-viewport-fit #contact .contact-container {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
+}
+
+.tablet-viewport-fit .language-toggle {
+    right: max(1.5rem, calc(100vw - var(--tablet-available-width) + 1.5rem));
+}
+
+html[lang="ar"].tablet-viewport-fit .language-toggle {
+    right: auto;
+}
+
+html:not([dir="rtl"]).tablet-viewport-fit :is(.section-indicators, .back-to-top) {
+    translate: min(0px, calc(var(--tablet-available-width) - 100vw)) 0;
+}
