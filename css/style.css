@@ -5126,3 +5126,29 @@ header.hero {
         animation-play-state: paused !important;
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    #about .education-list > li {
+        align-content: start;
+        min-inline-size: 0;
+        transition: none;
+    }
+
+    #about .education-list > li > span:not(.education-detail) {
+        display: block;
+    }
+
+    #about .education-list > li:hover,
+    #about .education-list .toggle-details:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    #about .education-list .toggle-details {
+        transition: none;
+    }
+
+    #about .education-list .toggle-details::before {
+        display: none;
+    }
+}
