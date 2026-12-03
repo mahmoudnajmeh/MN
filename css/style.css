@@ -4985,3 +4985,15 @@ header.hero {
         overflow-wrap: break-word;
     }
 }
+
+@media (hover: none) and (pointer: coarse) {
+    #contact .contact-form .form-group :is(input, textarea) {
+        font-size: 16px;
+    }
+
+    #contact .contact-form .form-group :is(input, textarea):focus {
+        transform: none;
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+    }
+}
