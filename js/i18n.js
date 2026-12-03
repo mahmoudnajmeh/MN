@@ -133,7 +133,7 @@ const translations = {
     },
     projects_intro:
       "Selected systems with architecture, implementation details, outcomes, and source code. The projects are the proof—not simulated dashboards.",
-    explore: "Explore",
+    explore: "Explore More",
     section: {
       about: "About Me",
       services: "Services & Pricing",
@@ -249,6 +249,7 @@ const translations = {
     },
 
     title: {
+      ai: "AI & ML",
       "java-backend": "JAVA DEVELOPER",
       "full-stack": "FULL-STACK DEVELOPER",
       "data-analytics": "DATA ANALYTICS",
@@ -648,7 +649,7 @@ const translations = {
     },
     projects_intro:
       "Ausgewählte Systeme mit Architektur, Implementierungsdetails, Ergebnissen und Quellcode. Die Projekte sind der Beweis — keine simulierten Dashboards.",
-    explore: "Entdecken",
+    explore: "Mehr entdecken",
     section: {
       about: "Über mich",
       services: "Dienste & Preise",
@@ -764,6 +765,7 @@ const translations = {
     },
 
     title: {
+      ai: "KI & ML",
       "java-backend": "JAVA-ENTWICKLER",
       "full-stack": "FULL-STACK ENTWICKLER",
       "data-analytics": "DATENANALYSE",
@@ -1163,7 +1165,7 @@ const translations = {
     },
     projects_intro:
       "Wybrane systemy z architekturą, szczegółami implementacji, rezultatami i kodem źródłowym. Projekty są dowodem — nie symulowanymi pulpitami.",
-    explore: "Odkrywaj",
+    explore: "Odkryj więcej",
     section: {
       about: "O mnie",
       services: "Usługi i Ceny",
@@ -1279,6 +1281,7 @@ const translations = {
     },
 
     title: {
+      ai: "AI & ML",
       "java-backend": "PROGRAMISTA JAVA",
       "full-stack": "PROGRAMISTA FULL-STACK",
       "data-analytics": "ANALITYKA DANYCH",
@@ -1678,7 +1681,7 @@ const translations = {
     },
     projects_intro:
       "Systèmes sélectionnés avec architecture, détails d’implémentation, résultats et code source. Les projets en sont la preuve — pas des tableaux de bord simulés.",
-    explore: "Explorer",
+    explore: "Explorer davantage",
     section: {
       about: "À propos",
       services: "Services & Tarifs",
@@ -1794,6 +1797,7 @@ const translations = {
     },
 
     title: {
+      ai: "IA & ML",
       "java-backend": "DÉVELOPPEUR JAVA",
       "full-stack": "DÉVELOPPEUR FULL-STACK",
       "data-analytics": "ANALYSE DE DONNÉES",
@@ -2194,7 +2198,7 @@ const translations = {
     },
     projects_intro:
       "Mimari, uygulama ayrıntıları, sonuçlar ve kaynak koduyla seçilmiş sistemler. Kanıt projelerdir — simüle edilmiş panolar değil.",
-    explore: "Keşfet",
+    explore: "Daha fazlasını keşfet",
     section: {
       about: "Hakkımda",
       services: "Hizmetler ve Fiyatlar",
@@ -2309,6 +2313,7 @@ const translations = {
       data_pipeline: "Veri Pipeline",
     },
     title: {
+      ai: "YAPAY ZEKA & ML",
       "java-backend": "JAVA GELİŞTİRİCİ",
       "full-stack": "FULL-STACK GELİŞTİRİCİ",
       "data-analytics": "VERİ ANALİTİĞİ",
@@ -2708,7 +2713,7 @@ const translations = {
     },
     projects_intro:
       "Избранные системы с архитектурой, деталями реализации, результатами и исходным кодом. Доказательство — сами проекты, а не имитационные панели.",
-    explore: "Исследовать",
+    explore: "Узнать больше",
     section: {
       about: "Обо мне",
       services: "Услуги и цены",
@@ -2823,6 +2828,7 @@ const translations = {
       data_pipeline: "Пайплайн данных",
     },
     title: {
+      ai: "ИИ & ML",
       "java-backend": "JAVA РАЗРАБОТЧИК",
       "full-stack": "FULL-STACK РАЗРАБОТЧИК",
       "data-analytics": "АНАЛИТИКА ДАННЫХ",
@@ -3223,7 +3229,7 @@ const translations = {
     },
     projects_intro:
       "أنظمة مختارة مع البنية المعمارية وتفاصيل التنفيذ والنتائج والشيفرة المصدرية. المشاريع هي الدليل — وليست لوحات معلومات محاكية.",
-    explore: "استكشف",
+    explore: "استكشف المزيد",
     section: {
       about: "عني",
       services: "الخدمات والأسعار",
@@ -3334,6 +3340,7 @@ const translations = {
       data_pipeline: "خط أنابيب البيانات",
     },
     title: {
+      ai: "مطور الذكاء الاصطناعي والتعلم الآلي",
       "java-backend": "مبرمج جافا",
       "full-stack": "مهندس برمجيات فول ستاك",
       "data-analytics": "تحليل البيانات",
@@ -3723,7 +3730,7 @@ const translations = {
     },
     projects_intro:
       "מערכות נבחרות עם ארכיטקטורה, פרטי מימוש, תוצאות וקוד מקור. הפרויקטים הם ההוכחה — לא לוחות מחוונים מדומים.",
-    explore: "גלה",
+    explore: "גלו עוד",
     section: {
       about: "אודות",
       services: "שירותים ומחירים",
@@ -3834,6 +3841,7 @@ const translations = {
       data_pipeline: "צינור נתונים",
     },
     title: {
+      ai: "מפתח בינה מלאכותית ולמידת מכונה",
       "java-backend": "מפתח JAVA",
       "full-stack": "מפתח FULL-STACK",
       "data-analytics": "ניתוח נתונים",

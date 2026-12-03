@@ -1,66 +1,15 @@
-# 🌐 Personal Portfolio Website
+# Mahmoud Najmeh — Portfolio
 
-Modern, responsive personal portfolio built with HTML, CSS, and
-JavaScript.\
-Designed to showcase projects, skills, and professional background.
+The original July 11, 2026 design from commit `55afd344`, with the current
+projects, education, technical skills, translations, and contact form.
 
----
+## Preview
 
-## 🚀 Live Demo
+Extract the ZIP and open `index.html`. The portrait and animated
+background are included. The original web fonts and icon library load
+over the internet.
 
-👉 https://mahmoudnajmeh.github.io/MN/
-
----
-
-## ✨ Features
-
-- 🌍 Multi-language support (i18n)
-- 🎨 Custom animations
-- 💫 Interactive particle background
-- 📱 Fully responsive design
-- 🔎 SEO optimized (robots.txt & sitemap.xml)
-- 📬 Contact form with redirect page
-
----
-
-## 🛠️ Technologies Used
-
-- HTML5\
-- CSS3\
-- JavaScript (Vanilla JS)\
-- GitHub Pages (Deployment)
-
----
-
-## 📦 Installation & Usage
-
-1.  Clone the repository:
-
-git clone https://github.com/mahmoudnajmeh/MN.git
-
-2.  Open `index.html` in your browser.
-
-No build tools or dependencies required.
-
----
-
-## 🌍 Deployment
-
-This project is deployed using GitHub Pages.
-
-To deploy: - Push to `main` branch - Enable GitHub Pages in repository
-settings
-
----
-
-## 📈 SEO
-
-- robots.txt configured
-- sitemap.xml included
-- Semantic HTML structure
-
----
-
-## 📄 License
+You can also run `python -m http.server 8000` from this folder, then open
+`http://localhost:8000`. There is no build step.
 
 © 2026 Mahmoud Najmeh. All rights reserved.

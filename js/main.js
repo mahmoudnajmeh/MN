@@ -413,9 +413,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const formAction = contactForm.getAttribute("action");
       const currentLang = document.documentElement.lang || "en";
 
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+
       try {
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
         submitBtn.textContent = "Sending...";
         submitBtn.disabled = true;
 
@@ -440,11 +441,8 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Network error:", error);
         alert("A network error occurred. Please check your connection.");
       } finally {
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        if (submitBtn) {
-          submitBtn.textContent = originalText;
-          submitBtn.disabled = false;
-        }
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
       }
     });
   }
@@ -528,114 +526,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const sections = document.querySelectorAll(".section");
-  const indicatorsContainer = document.querySelector(".section-indicators");
-  let lastScrollY = window.scrollY;
+  const indicators = Array.from(document.querySelectorAll(".section-indicator"));
+  const sections = indicators.map((indicator) => document.querySelector(indicator.hash));
 
-  const sectionLabels = {
-    about: "About Me",
-    projects: "Projects",
-    contact: "Contact",
-  };
+  function updateSectionIndicators() {
+    const focusLine = window.innerHeight * 0.4;
+    let activeSection = null;
 
-  sections.forEach((section, index) => {
-    const sectionId = section.getAttribute("id");
-    const sectionTitle =
-      sectionLabels[sectionId] ||
-      section.querySelector(".section-title")?.textContent ||
-      sectionId;
-
-    let displayText = sectionTitle;
-
-    switch (sectionId) {
-      case "about":
-        displayText = "About<br>Me";
-        break;
-      case "projects":
-        displayText = "Featured<br>Projects";
-        break;
-      case "services":
-        displayText = "Services<br>& Pricing";
-        break;
-      case "contact":
-        displayText = "Get In<br>Touch";
-        break;
-      default:
-        const words = sectionTitle.split(" ");
-        if (words.length > 2) {
-          const mid = Math.ceil(words.length / 2);
-          displayText =
-            words.slice(0, mid).join(" ") + "<br>" + words.slice(mid).join(" ");
-        }
-    }
-
-    const indicator = document.createElement("div");
-    indicator.classList.add("section-indicator");
-    indicator.setAttribute("data-section", sectionId);
-    indicator.innerHTML = `<span>${displayText}</span>`;
-    indicatorsContainer.appendChild(indicator);
-  });
-
-  function handleScroll() {
-    const currentScrollY = window.scrollY;
-    const indicators = document.querySelectorAll(".section-indicator");
-
-    if (currentScrollY <= 100) {
-      if (indicatorsContainer) indicatorsContainer.classList.add("hidden");
-      indicators.forEach((indicator) => indicator.classList.remove("active"));
-      lastScrollY = currentScrollY;
-      return;
-    } else {
-      if (indicatorsContainer) indicatorsContainer.classList.remove("hidden");
-    }
-
-    sections.forEach((section, index) => {
-      const rect = section.getBoundingClientRect();
-      const indicator = indicators[index];
-
-      const isInView =
-        rect.top >= -window.innerHeight * 0.2 &&
-        rect.top <= window.innerHeight * 0.5;
-
-      if (isInView && indicator) {
-        indicator.classList.add("active");
-      } else if (indicator) {
-        indicator.classList.remove("active");
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= focusLine) {
+        activeSection = section;
       }
-    });
+    }
 
-    lastScrollY = currentScrollY;
-  }
+    indicators.forEach((indicator) => {
+      const active = indicator.hash === `#${activeSection?.id}`;
+      indicator.classList.toggle("active", active);
 
-  function throttle(fn, wait) {
-    let lastCall = 0;
-    return function (...args) {
-      const now = new Date().getTime();
-      if (now - lastCall < wait) return;
-      lastCall = now;
-      return fn(...args);
-    };
-  }
-
-  window.addEventListener("scroll", throttle(handleScroll, 100));
-
-  if (indicatorsContainer) {
-    indicatorsContainer.addEventListener("click", (e) => {
-      const indicator = e.target.closest(".section-indicator");
-      if (indicator) {
-        const sectionId = indicator.getAttribute("data-section");
-        const targetSection = document.getElementById(sectionId);
-        if (targetSection) {
-          window.scrollTo({
-            top: targetSection.offsetTop - 80,
-            behavior: "smooth",
-          });
-        }
+      if (active) {
+        indicator.setAttribute("aria-current", "location");
+      } else {
+        indicator.removeAttribute("aria-current");
       }
     });
   }
 
-  handleScroll();
+  window.addEventListener("scroll", updateSectionIndicators, { passive: true });
+  window.addEventListener("resize", updateSectionIndicators);
+  updateSectionIndicators();
 
   const languageSelect = document.getElementById("language-select");
   if (languageSelect) {
