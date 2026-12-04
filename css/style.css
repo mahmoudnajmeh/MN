@@ -445,8 +445,7 @@ html[lang="tr"] .section-indicator span {
 }
 
 .orbit span {
-    animation: keep-upright linear infinite;
-    animation-duration: inherit;
+    animation: keep-upright 0s linear infinite;
 }
 
 @keyframes keep-upright {
@@ -5246,4 +5245,22 @@ html[lang="ar"].tablet-viewport-fit .language-toggle {
 
 html:not([dir="rtl"]).tablet-viewport-fit :is(.section-indicators, .back-to-top) {
     translate: min(0px, calc(var(--tablet-available-width) - 100vw)) 0;
+}
+
+@supports (color: color-mix(in srgb, red, black)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .hero .tech-orbits .orbit .label-wrapper {
+            animation: orbit-label-color-pulse 2.8s ease-in-out infinite;
+        }
+    }
+
+    @keyframes orbit-label-color-pulse {
+        0%, 100% {
+            color: inherit;
+        }
+
+        50% {
+            color: color-mix(in srgb, currentColor 74%, black);
+        }
+    }
 }
