@@ -186,6 +186,7 @@
     />
     <link href="css/style.css?v=tablet-visible-fit-20261203" rel="stylesheet" />
     <link href="css/animations.css" rel="stylesheet" />
+    <link href="css/skills-guide.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -433,85 +434,102 @@
             </div>
             <div class="skills-container">
               <h3 data-i18n="skills.title">Technical Skills</h3>
+              <div class="skills-guide" hidden>
+                <div class="skills-guide-avatar" aria-hidden="true">
+                  <div class="skills-guide-antenna"></div>
+                  <div class="skills-guide-helmet">
+                    <div class="skills-guide-visor">
+                      <span class="skills-guide-eyes"></span>
+                      <span class="skills-guide-mouth"></span>
+                    </div>
+                  </div>
+                  <div class="skills-guide-body"></div>
+                  <div class="skills-guide-orbit"></div>
+                </div>
+                <div class="skills-guide-message" id="skills-guide-message" role="status" aria-atomic="true">
+                  <strong class="skills-guide-name" dir="auto"></strong>
+                  <p class="skills-guide-description" dir="auto"></p>
+                </div>
+              </div>
               <div class="skills-grid">
                 <div class="skill-category">
                   <h4 data-i18n="skills.data-engineering">Data Engineering</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="fas fa-code-branch"></i><span class="skill-name">ETL/ELT</span></li>
-                    <li><i aria-hidden="true" class="fas fa-stream"></i><span class="skill-name" data-i18n="skills.items.batch-streaming">Batch and streaming pipelines</span></li>
-                    <li><i aria-hidden="true" class="fas fa-project-diagram"></i><span class="skill-name" data-i18n="skills.items.data-modelling">Data modelling</span></li>
-                    <li><i aria-hidden="true" class="fas fa-water"></i><span class="skill-name" data-i18n="skills.items.data-lakes">Data lakes</span></li>
-                    <li><i aria-hidden="true" class="fas fa-layer-group"></i><span class="skill-name" data-i18n="skills.items.lakehouse-architecture">Lakehouse architecture</span></li>
-                    <li><i aria-hidden="true" class="fas fa-check-circle"></i><span class="skill-name" data-i18n="skills.items.data-quality">Data quality</span></li>
-                    <li><i aria-hidden="true" class="fas fa-file-code"></i><span class="skill-name">Parquet</span></li>
+                    <li data-skill="etl"><i aria-hidden="true" class="fas fa-code-branch"></i><span class="skill-name">ETL/ELT</span></li>
+                    <li data-skill="batch-streaming"><i aria-hidden="true" class="fas fa-stream"></i><span class="skill-name" data-i18n="skills.items.batch-streaming">Batch and streaming pipelines</span></li>
+                    <li data-skill="data-modelling"><i aria-hidden="true" class="fas fa-project-diagram"></i><span class="skill-name" data-i18n="skills.items.data-modelling">Data modelling</span></li>
+                    <li data-skill="data-lakes"><i aria-hidden="true" class="fas fa-water"></i><span class="skill-name" data-i18n="skills.items.data-lakes">Data lakes</span></li>
+                    <li data-skill="lakehouse"><i aria-hidden="true" class="fas fa-layer-group"></i><span class="skill-name" data-i18n="skills.items.lakehouse-architecture">Lakehouse architecture</span></li>
+                    <li data-skill="data-quality"><i aria-hidden="true" class="fas fa-check-circle"></i><span class="skill-name" data-i18n="skills.items.data-quality">Data quality</span></li>
+                    <li data-skill="parquet"><i aria-hidden="true" class="fas fa-file-code"></i><span class="skill-name">Parquet</span></li>
                   </ul>
                 </div>
                 <div class="skill-category">
                   <h4 data-i18n="skills.data-analytics">Data Analytics</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="fas fa-chart-bar"></i><span class="skill-name" data-i18n="skills.items.data-analysis-fundamentals">Data analysis fundamentals</span></li>
-                    <li><i aria-hidden="true" class="fas fa-broom"></i><span class="skill-name" data-i18n="skills.items.data-preparation">Data preparation</span></li>
-                    <li><i aria-hidden="true" class="fas fa-chart-line"></i><span class="skill-name" data-i18n="skills.items.statistical-analysis">Statistical analysis</span></li>
-                    <li><i aria-hidden="true" class="fas fa-database"></i><span class="skill-name" data-i18n="skills.items.database-querying">Database querying</span></li>
-                    <li><i aria-hidden="true" class="fas fa-brain"></i><span class="skill-name" data-i18n="skills.items.ai-assisted-analysis">AI-assisted analysis</span></li>
-                    <li><i aria-hidden="true" class="fas fa-sitemap"></i><span class="skill-name" data-i18n="skills.items.data-culture">Data culture</span></li>
+                    <li data-skill="analysis-fundamentals"><i aria-hidden="true" class="fas fa-chart-bar"></i><span class="skill-name" data-i18n="skills.items.data-analysis-fundamentals">Data analysis fundamentals</span></li>
+                    <li data-skill="data-preparation"><i aria-hidden="true" class="fas fa-broom"></i><span class="skill-name" data-i18n="skills.items.data-preparation">Data preparation</span></li>
+                    <li data-skill="statistics"><i aria-hidden="true" class="fas fa-chart-line"></i><span class="skill-name" data-i18n="skills.items.statistical-analysis">Statistical analysis</span></li>
+                    <li data-skill="querying"><i aria-hidden="true" class="fas fa-database"></i><span class="skill-name" data-i18n="skills.items.database-querying">Database querying</span></li>
+                    <li data-skill="ai-analysis"><i aria-hidden="true" class="fas fa-brain"></i><span class="skill-name" data-i18n="skills.items.ai-assisted-analysis">AI-assisted analysis</span></li>
+                    <li data-skill="data-culture"><i aria-hidden="true" class="fas fa-sitemap"></i><span class="skill-name" data-i18n="skills.items.data-culture">Data culture</span></li>
                   </ul>
                 </div>
                 <div class="skill-category">
                   <h4 data-i18n="skills.processing-streaming">Processing &amp; Streaming</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="fas fa-database"></i><span class="skill-name">Apache Spark</span></li>
-                    <li><i aria-hidden="true" class="devicon-python-plain"></i><span class="skill-name">PySpark</span></li>
-                    <li><i aria-hidden="true" class="fas fa-wave-square"></i><span class="skill-name">Spark Structured Streaming</span></li>
-                    <li><i aria-hidden="true" class="fas fa-bolt"></i><span class="skill-name">Kafka</span></li>
-                    <li><i aria-hidden="true" class="fas fa-water"></i><span class="skill-name">Delta Lake</span></li>
-                    <li><i aria-hidden="true" class="fas fa-snowflake"></i><span class="skill-name">Apache Iceberg</span></li>
+                    <li data-skill="spark"><i aria-hidden="true" class="fas fa-database"></i><span class="skill-name">Apache Spark</span></li>
+                    <li data-skill="pyspark"><i aria-hidden="true" class="devicon-python-plain"></i><span class="skill-name">PySpark</span></li>
+                    <li data-skill="structured-streaming"><i aria-hidden="true" class="fas fa-wave-square"></i><span class="skill-name">Spark Structured Streaming</span></li>
+                    <li data-skill="kafka"><i aria-hidden="true" class="fas fa-bolt"></i><span class="skill-name">Kafka</span></li>
+                    <li data-skill="delta"><i aria-hidden="true" class="fas fa-water"></i><span class="skill-name">Delta Lake</span></li>
+                    <li data-skill="iceberg"><i aria-hidden="true" class="fas fa-snowflake"></i><span class="skill-name">Apache Iceberg</span></li>
                   </ul>
                 </div>
                 <div class="skill-category">
                   <h4 data-i18n="skills.orchestration">Orchestration</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="fas fa-wind"></i><span class="skill-name">Apache Airflow</span></li>
-                    <li><i aria-hidden="true" class="fas fa-cubes"></i><span class="skill-name">Dagster</span></li>
-                    <li><i aria-hidden="true" class="fas fa-calendar-check"></i><span class="skill-name" data-i18n="skills.items.scheduled-workflows">Scheduled workflows</span></li>
-                    <li><i aria-hidden="true" class="fas fa-heartbeat"></i><span class="skill-name" data-i18n="skills.items.pipeline-monitoring">Pipeline monitoring</span></li>
+                    <li data-skill="airflow"><i aria-hidden="true" class="fas fa-wind"></i><span class="skill-name">Apache Airflow</span></li>
+                    <li data-skill="dagster"><i aria-hidden="true" class="fas fa-cubes"></i><span class="skill-name">Dagster</span></li>
+                    <li data-skill="scheduling"><i aria-hidden="true" class="fas fa-calendar-check"></i><span class="skill-name" data-i18n="skills.items.scheduled-workflows">Scheduled workflows</span></li>
+                    <li data-skill="monitoring"><i aria-hidden="true" class="fas fa-heartbeat"></i><span class="skill-name" data-i18n="skills.items.pipeline-monitoring">Pipeline monitoring</span></li>
                   </ul>
                 </div>
                 <div class="skill-category">
                   <h4 data-i18n="skills.programming-backend">Programming &amp; Backend</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="devicon-python-plain"></i><span class="skill-name">Python</span></li>
-                    <li><i aria-hidden="true" class="fas fa-code"></i><span class="skill-name">SQL</span></li>
-                    <li><i aria-hidden="true" class="devicon-java-plain"></i><span class="skill-name">Java</span></li>
-                    <li><i aria-hidden="true" class="devicon-spring-plain"></i><span class="skill-name">Spring Boot</span></li>
-                    <li><i aria-hidden="true" class="fas fa-plug"></i><span class="skill-name">REST APIs</span></li>
-                    <li><i aria-hidden="true" class="fas fa-link"></i><span class="skill-name">JDBC</span></li>
-                    <li><i aria-hidden="true" class="fas fa-database"></i><span class="skill-name">Hibernate</span></li>
+                    <li data-skill="python"><i aria-hidden="true" class="devicon-python-plain"></i><span class="skill-name">Python</span></li>
+                    <li data-skill="sql"><i aria-hidden="true" class="fas fa-code"></i><span class="skill-name">SQL</span></li>
+                    <li data-skill="java"><i aria-hidden="true" class="devicon-java-plain"></i><span class="skill-name">Java</span></li>
+                    <li data-skill="spring"><i aria-hidden="true" class="devicon-spring-plain"></i><span class="skill-name">Spring Boot</span></li>
+                    <li data-skill="rest"><i aria-hidden="true" class="fas fa-plug"></i><span class="skill-name">REST APIs</span></li>
+                    <li data-skill="jdbc"><i aria-hidden="true" class="fas fa-link"></i><span class="skill-name">JDBC</span></li>
+                    <li data-skill="hibernate"><i aria-hidden="true" class="fas fa-database"></i><span class="skill-name">Hibernate</span></li>
                   </ul>
                 </div>
                 <div class="skill-category">
                   <h4 data-i18n="skills.databases-cloud">Databases &amp; Cloud</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="devicon-postgresql-plain"></i><span class="skill-name">PostgreSQL</span></li>
-                    <li><i aria-hidden="true" class="devicon-mysql-plain"></i><span class="skill-name">MySQL</span></li>
-                    <li><i aria-hidden="true" class="fas fa-terminal"></i><span class="skill-name" data-i18n="skills.items.advanced-sql">Advanced SQL</span></li>
-                    <li><i aria-hidden="true" class="fas fa-tachometer-alt"></i><span class="skill-name" data-i18n="skills.items.query-optimization">Query optimization</span></li>
-                    <li><i aria-hidden="true" class="devicon-amazonwebservices-plain"></i><span class="skill-name">AWS</span></li>
-                    <li><i aria-hidden="true" class="devicon-googlecloud-plain"></i><span class="skill-name">GCP</span></li>
+                    <li data-skill="postgres"><i aria-hidden="true" class="devicon-postgresql-plain"></i><span class="skill-name">PostgreSQL</span></li>
+                    <li data-skill="mysql"><i aria-hidden="true" class="devicon-mysql-plain"></i><span class="skill-name">MySQL</span></li>
+                    <li data-skill="advanced-sql"><i aria-hidden="true" class="fas fa-terminal"></i><span class="skill-name" data-i18n="skills.items.advanced-sql">Advanced SQL</span></li>
+                    <li data-skill="optimization"><i aria-hidden="true" class="fas fa-tachometer-alt"></i><span class="skill-name" data-i18n="skills.items.query-optimization">Query optimization</span></li>
+                    <li data-skill="aws"><i aria-hidden="true" class="devicon-amazonwebservices-plain"></i><span class="skill-name">AWS</span></li>
+                    <li data-skill="gcp"><i aria-hidden="true" class="devicon-googlecloud-plain"></i><span class="skill-name">GCP</span></li>
                   </ul>
                 </div>
                 <div class="skill-category">
                   <h4 data-i18n="skills.devops-quality">DevOps &amp; Quality</h4>
                   <ul class="icon-list">
-                    <li><i aria-hidden="true" class="devicon-docker-plain"></i><span class="skill-name">Docker</span></li>
-                    <li><i aria-hidden="true" class="fas fa-infinity"></i><span class="skill-name">CI/CD</span></li>
-                    <li><i aria-hidden="true" class="devicon-git-plain"></i><span class="skill-name">Git</span></li>
-                    <li><i aria-hidden="true" class="devicon-github-original"></i><span class="skill-name">GitHub</span></li>
-                    <li><i aria-hidden="true" class="fas fa-vial"></i><span class="skill-name">PyTest</span></li>
-                    <li><i aria-hidden="true" class="fas fa-flask"></i><span class="skill-name">JUnit</span></li>
-                    <li><i aria-hidden="true" class="fas fa-check-double"></i><span class="skill-name">Mockito</span></li>
-                    <li><i aria-hidden="true" class="fas fa-chart-line"></i><span class="skill-name">MLflow</span></li>
-                    <li><i aria-hidden="true" class="fas fa-shield-alt"></i><span class="skill-name">Great Expectations</span></li>
+                    <li data-skill="docker"><i aria-hidden="true" class="devicon-docker-plain"></i><span class="skill-name">Docker</span></li>
+                    <li data-skill="cicd"><i aria-hidden="true" class="fas fa-infinity"></i><span class="skill-name">CI/CD</span></li>
+                    <li data-skill="git"><i aria-hidden="true" class="devicon-git-plain"></i><span class="skill-name">Git</span></li>
+                    <li data-skill="github"><i aria-hidden="true" class="devicon-github-original"></i><span class="skill-name">GitHub</span></li>
+                    <li data-skill="pytest"><i aria-hidden="true" class="fas fa-vial"></i><span class="skill-name">PyTest</span></li>
+                    <li data-skill="junit"><i aria-hidden="true" class="fas fa-flask"></i><span class="skill-name">JUnit</span></li>
+                    <li data-skill="mockito"><i aria-hidden="true" class="fas fa-check-double"></i><span class="skill-name">Mockito</span></li>
+                    <li data-skill="mlflow"><i aria-hidden="true" class="fas fa-chart-line"></i><span class="skill-name">MLflow</span></li>
+                    <li data-skill="expectations"><i aria-hidden="true" class="fas fa-shield-alt"></i><span class="skill-name">Great Expectations</span></li>
                   </ul>
                 </div>
               </div>
@@ -1242,5 +1260,6 @@
     <script src="js/particles.js"></script>
     <script src="js/main.js?v=tablet-visible-fit-20261203"></script>
     <script src="js/i18n.js?v=explore-more-20261203"></script>
+    <script src="js/skills-guide.js"></script>
   </body>
 </html>
