@@ -1,16 +1,11 @@
 .skills-guide {
   --skill-color: var(--accent);
-  display: grid;
-  grid-template-columns: 5.25rem minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
-  margin-block-start: 0.7rem;
-  padding: 0.38rem 0.55rem;
-  border: 1px solid var(--secondary);
-  border-inline-start: 2px solid var(--skill-color);
-  border-radius: 0.75rem;
-  background: var(--primary);
-  transition: border-color 220ms ease;
+  justify-content: center;
+  gap: 0.25rem 0.45rem;
+  margin-block-start: 0.75rem;
 }
 
 .skills-guide[hidden] {
@@ -20,13 +15,22 @@
 .skills-guide-avatar {
   position: relative;
   isolation: isolate;
-  inline-size: 5.25rem;
-  block-size: 4.75rem;
+  flex: 0 0 6.85rem;
+  inline-size: 6.85rem;
+  block-size: 8.35rem;
   margin-inline: auto;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--skill-color);
   perspective: 12em;
   transition: color 220ms ease;
+}
+
+.skills-guide-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -0.25rem -0.3rem 0;
+  background: radial-gradient(ellipse at 50% 57%, color-mix(in srgb, currentColor 22%, transparent), transparent 68%);
+  pointer-events: none;
 }
 
 .skills-guide-robot {
@@ -34,6 +38,90 @@
   inset: 0;
   transform-origin: 50% 56%;
   z-index: 1;
+}
+
+.skills-guide-robot,
+.skills-guide-chassis {
+  transform-style: preserve-3d;
+}
+
+.skills-guide-chassis,
+.skills-guide-aft {
+  position: absolute;
+  inset: 0;
+}
+
+.skills-guide-aft {
+  backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(0.35em);
+}
+
+.skills-guide-aft::before,
+.skills-guide-aft::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: inset 0 1px 0 #f7fbff, inset 0 -0.15em 0.22em #738aa1;
+}
+
+.skills-guide-aft::before {
+  top: 0.81em;
+  width: 3.04em;
+  height: 2.26em;
+  border-radius: 35% 35% 41% 41% / 39% 39% 49% 49%;
+  background: linear-gradient(160deg, #f8fcff, #a5b8ca 53%, #738ba2 80%, #bdcede);
+}
+
+.skills-guide-aft::after {
+  top: 3.3em;
+  width: 2em;
+  height: 1.99em;
+  border-radius: 32% 32% 44% 44%;
+  background:
+    linear-gradient(90deg, transparent 46%, currentColor 46% 54%, transparent 54%) center 60% / 55% 0.22em no-repeat,
+    linear-gradient(154deg, #e6eff6, #879fb5 66%, #4f657c);
+}
+
+.skills-guide-head,
+.skills-guide-body {
+  backface-visibility: hidden;
+  translate: 0 0 0.3em;
+}
+
+.skills-guide-head {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: 3.26em;
+  clip-path: inset(-0.2em -0.5em 0);
+  transform-origin: 50% 3.1em;
+  z-index: 3;
+}
+
+.skills-guide-neck {
+  position: absolute;
+  top: 2.98em;
+  left: 50%;
+  width: 0.66em;
+  height: 0.48em;
+  border-radius: 0.14em;
+  background:
+    linear-gradient(90deg, #253950, #8ca2b9 23%, #b4c6d6 43%, #52667e 70%, #1b2b40),
+    #405872;
+  box-shadow: inset 0 0.06em #c2d2df, inset 0 -0.07em #172536;
+  transform: translateX(-50%) translateZ(0.27em);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.skills-guide-neck::after {
+  content: "";
+  position: absolute;
+  inset: 36% 0 auto;
+  height: 0.11em;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #172638, #607c95 40%, #354a63 75%, #172638);
 }
 
 .skills-guide-antenna,
@@ -46,135 +134,221 @@
 }
 
 .skills-guide-antenna {
-  top: 0.44em;
-  width: 0.95em;
-  height: 0.2em;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 0.7em currentColor;
+  top: 0.08em;
+  width: 0.13em;
+  height: 0.8em;
+  border-radius: 0.15em;
+  background: linear-gradient(90deg, #667e96, #263348);
+}
+
+.skills-guide-antenna::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.38em;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: radial-gradient(circle at 30% 26%, #f9fdff, currentColor 46%, #213448 100%);
+  box-shadow: 0 0 0.62em currentColor;
+  transform: translateX(-50%) rotate(16deg);
 }
 
 .skills-guide-helmet {
-  top: 0.58em;
-  width: 4.2em;
-  height: 2.67em;
-  padding: 0.25em 0.32em 0.31em;
-  border: 1px solid #9aacc3;
-  border-radius: 35% 35% 32% 32% / 43% 43% 50% 50%;
-  background:
-    linear-gradient(111deg, transparent 62%, rgb(181 216 248 / 22%) 79%, transparent 90%),
-    linear-gradient(164deg, #f1f6fc 1%, #8f9eb7 24%, #3b4a63 52%, #182338 86%);
-  box-shadow: inset 0 1px 0 #f7fbff, inset 0 -0.15em #151f30, 0 0.33em 0.4em #080d17;
-  z-index: 2;
+  top: 0.68em;
+  width: 3.2em;
+  height: 2.45em;
+  padding: 0.27em 0.28em 0.31em;
+  border-radius: 38% 38% 43% 43% / 39% 39% 49% 49%;
+  background: linear-gradient(153deg, #f8fbff 7%, #d7e3ed 30%, #8298ae 63%, #e8f4fa 76%, #566c84 96%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -0.15em 0.18em #617890, 0 0.18em 0.4em #020508;
+  z-index: 3;
 }
 
 .skills-guide-helmet::before,
 .skills-guide-helmet::after {
   content: "";
   position: absolute;
-  top: 0.78em;
-  width: 0.29em;
-  height: 0.84em;
-  border: 1px solid #70829d;
-  border-radius: 50%;
-  background: linear-gradient(#1b2940, #6b81a1 48%, #233147);
+  top: 35%;
+  width: 0.3em;
+  height: 0.7em;
+  border-radius: 40%;
+  border-block-start: 1px solid #97a8be;
+  background: linear-gradient(180deg, #576c85, #151d2b 61%);
   box-shadow: inset 0 -0.15em currentColor;
 }
 
 .skills-guide-helmet::before {
-  left: -0.26em;
+  left: -0.24em;
 }
 
 .skills-guide-helmet::after {
-  right: -0.26em;
+  right: -0.24em;
 }
 
 .skills-guide-visor {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border: 1px solid #172337;
-  border-radius: 32% 32% 38% 38% / 42% 42% 48% 48%;
-  background: radial-gradient(ellipse at 50% 90%, #18314b, #030912 71%);
-  box-shadow: inset 0 1px 2px #121e34, inset 0 -1px rgb(146 190 228 / 22%), 0 1px 0 #7789a1;
+  border-radius: 33% 33% 43% 43% / 35% 35% 46% 46%;
+  background: radial-gradient(ellipse at 50% 73%, #28394c, #080e19 68%, #03070c 93%);
+  box-shadow: inset 0 0.1em 0.23em #000, 0 1px 0 #f1f8fd;
 }
 
 .skills-guide-visor::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(164deg, transparent 9%, rgb(183 217 248 / 22%) 13%, rgb(183 217 248 / 5%) 35%, transparent 36%);
+  inset: 3% 12% 72%;
+  border-radius: 50%;
+  background: linear-gradient(170deg, rgb(209 236 255 / 27%), transparent);
 }
 
 .skills-guide-eyes {
   position: absolute;
-  top: 40%;
-  left: 25%;
-  right: 25%;
+  top: 39%;
+  left: 24%;
+  right: 24%;
   display: flex;
   justify-content: space-between;
-  height: 0.4em;
-  filter: drop-shadow(0 0 0.3em currentColor);
+  height: 0.38em;
+  filter: drop-shadow(0 0 0.25em currentColor);
   animation: skills-guide-blink 6s ease infinite;
 }
 
 .skills-guide-eyes::before,
 .skills-guide-eyes::after {
   content: "";
-  width: 0.53em;
-  border-radius: 60% 60% 28% 28%;
-  background: currentColor;
-  box-shadow: inset 0 1px rgb(255 255 255 / 54%);
+  width: 0.33em;
+  border-radius: 42%;
+  background: radial-gradient(circle at 37% 33%, #f8fbff 0 12%, currentColor 46% 88%, #698097);
 }
 
 .skills-guide-mouth {
   position: absolute;
-  top: 68%;
-  left: 39%;
-  width: 22%;
-  height: 0.2em;
-  border-radius: 50%;
-  background: repeating-linear-gradient(90deg, currentColor 0 0.12em, transparent 0.12em 0.2em);
-  filter: drop-shadow(0 0 0.2em currentColor);
+  top: 65%;
+  left: 43%;
+  width: 14%;
+  height: 0.1em;
+  border-radius: 0 0 50% 50%;
+  background: currentColor;
+  box-shadow: 0 0 0.25em currentColor;
 }
 
 .skills-guide-body {
-  top: 3.08em;
-  width: 2.1em;
-  height: 0.89em;
-  border: 1px solid #7789a3;
-  border-radius: 33% 33% 54% 54%;
-  background: radial-gradient(ellipse at 50% 60%, currentColor 0 9%, #1a2841 12% 25%, transparent 28%),
-    linear-gradient(157deg, #b0bfd0, #52617b 34%, #252f46 72%);
-  z-index: 1;
+  top: 3.22em;
+  width: 2.15em;
+  height: 2.46em;
+  z-index: 2;
+}
+
+.skills-guide-body::before {
+  content: "";
+  position: absolute;
+  inset: -0.28em 0.24em 0;
+  border-radius: 40% 40% 30% 30%;
+  background: linear-gradient(90deg, #0b111c, #5c7189 49%, #121d2b 67%, #050a11);
+}
+
+.skills-guide-body::after {
+  content: "";
+  position: absolute;
+  inset: 0.04em 0 0.32em;
+  border-radius: 32% 32% 44% 44% / 33% 33% 53% 53%;
+  background:
+    radial-gradient(ellipse at 50% 49%, #f5fcff 0 4%, currentColor 5% 13%, #1b2b42 14% 21%, #a8bdce 22% 24%, transparent 25%),
+    linear-gradient(155deg, #fff 3%, #cbd9e5 27%, #8da6b9 67%, #d4e4ee 78%, #617d94 100%);
+  box-shadow: inset 0 1px 0 #f8fcff, inset -0.18em -0.15em 0.23em #657d95, 0 0.16em 0.26em #07101e;
 }
 
 .skills-guide-arm {
   position: absolute;
-  top: 3.29em;
-  width: 1.1em;
-  height: 0.52em;
-  border: 1px solid #6d819d;
-  border-radius: 38% 36% 50% 48%;
-  background: linear-gradient(160deg, #b4c3d6, #485a76 44%, #1b2940 85%);
-  box-shadow: inset 0 -1px currentColor;
+  top: 3.33em;
+  width: 0.7em;
+  height: 1.2em;
+  transform-origin: 50% 0.29em;
+  background:
+    radial-gradient(circle at 48% 42%, #5e748b 0 12%, #17273b 13% 48%, transparent 49%) center 0 / 100% 0.68em no-repeat,
+    linear-gradient(90deg, #f1f7fc, #a4bacd 60%, #677e97) center 0.52em / 76% 0.61em no-repeat;
+  border-radius: 48% 48% 37% 37%;
+  z-index: 1;
+}
+
+.skills-guide-forearm {
+  position: absolute;
+  top: 0.94em;
+  width: 100%;
+  height: 1.31em;
+  transform-origin: 50% 0.14em;
+  background:
+    radial-gradient(circle, #536880 0 23%, #15253b 24% 54%, transparent 56%) center 0 / 90% 0.42em no-repeat,
+    linear-gradient(90deg, #e4eef6, #a4bacd 58%, #657b93) center 0.24em / 76% 0.68em no-repeat;
+}
+
+.skills-guide-forearm::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.58em;
+  border-radius: 40% 40% 48% 48%;
+  background: radial-gradient(circle at 30% 22%, #6f839b, #1d2c40 45%, #070c15 83%);
+  box-shadow: 0 -0.07em currentColor;
 }
 
 .skills-guide-arm-left {
-  right: 65%;
-  transform: rotate(-24deg);
-  transform-origin: right center;
+  right: 66%;
+  transform: rotate(17deg);
 }
 
 .skills-guide-arm-right {
-  left: 65%;
-  transform: rotate(24deg);
-  transform-origin: left center;
+  left: 66%;
+  transform: rotate(-17deg);
+}
+
+.skills-guide-leg {
+  position: absolute;
+  top: 5.37em;
+  width: 0.96em;
+  height: 1.03em;
+  transform-origin: 50% 0.24em;
+  background: linear-gradient(90deg, #dce9f2, #b2c5d5 45%, #657f98 95%) center / 72% 95% no-repeat;
+  border-radius: 33%;
+  z-index: 1;
+}
+
+.skills-guide-shin {
+  position: absolute;
+  top: 0.73em;
+  width: 100%;
+  height: 1.3em;
+  transform-origin: 50% 0.17em;
+  background:
+    radial-gradient(circle, #8295a9 0 17%, #263246 18% 44%, transparent 45%) center 0 / 88% 0.5em no-repeat,
+    linear-gradient(90deg, #dce9f2, #b2c5d5 45%, #657f98 95%) center 0.22em / 72% 65% no-repeat;
+}
+
+.skills-guide-shin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.61em;
+  border-radius: 45% 45% 31% 31%;
+  background: radial-gradient(ellipse at 33% 24%, #71889f, #152336 52%, #080e19 85%);
+  box-shadow: inset 0 -0.11em currentColor, 0 0.12em 0.25em #02060e;
+}
+
+.skills-guide-leg-left {
+  right: 52%;
+  transform: rotate(6deg);
+}
+
+.skills-guide-leg-right {
+  left: 52%;
+  transform: rotate(-6deg);
 }
 
 .skills-guide-thrust {
   position: absolute;
-  top: 3.82em;
+  top: 7.15em;
   left: 36%;
   width: 28%;
   height: 1.22em;
@@ -185,13 +359,15 @@
 }
 
 .skills-guide-orbit {
-  bottom: 0.12em;
-  width: 4.55em;
-  height: 0.9em;
-  border: 1px solid currentColor;
+  bottom: 0.38em;
+  width: 5.55em;
+  height: 1.1em;
+  border: 1px solid color-mix(in srgb, currentColor 70%, #e8f4ff);
   border-radius: 50%;
-  opacity: 0.68;
-  box-shadow: inset 0 0 0.4em currentColor, 0 0 0.42em currentColor;
+  opacity: 1;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, currentColor 25%, transparent), transparent 70%);
+  box-shadow: inset 0 0 0.45em color-mix(in srgb, currentColor 82%, transparent),
+    0 0 0.34em currentColor, 0 0 0.92em color-mix(in srgb, currentColor 65%, transparent);
 }
 
 .skills-guide-orbit::before {
@@ -199,12 +375,12 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 4.55em;
+  width: 5.55em;
   aspect-ratio: 1;
-  background: conic-gradient(from 25deg, transparent 8%, currentColor 32%, #f6faff 40%, currentColor 43%, transparent 48%);
-  mask-image: radial-gradient(farthest-side, transparent calc(100% - 0.18em), black calc(100% - 0.13em), black calc(100% - 0.04em), transparent);
+  background: conic-gradient(from 25deg, transparent 1%, color-mix(in srgb, currentColor 55%, transparent) 17%, currentColor 30%, #f6faff 43% 46%, currentColor 48%, transparent 53% 100%);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 0.27em), black calc(100% - 0.21em), black calc(100% - 0.04em), transparent);
   transform: translate(-50%, -50%) scaleY(0.20);
-  animation: skills-guide-orbit-spin 2.4s linear infinite;
+  animation: skills-guide-orbit-spin 1.95s linear infinite;
 }
 
 .skills-guide-orbit::after {
@@ -217,9 +393,14 @@
 }
 
 .skills-guide-message {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 7rem;
   min-inline-size: 0;
-  padding-inline-start: 0.58rem;
-  border-inline-start: 1px solid var(--secondary);
+  padding: 0.55rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--skill-color) 45%, var(--secondary));
+  border-radius: 0.65rem;
+  background: var(--primary);
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -292,15 +473,11 @@
 }
 
 @media (max-width: 45rem) {
-  .skills-guide {
-    grid-template-columns: 4.2rem minmax(0, 1fr);
-    gap: 0.45rem;
-  }
-
   .skills-guide-avatar {
-    inline-size: 4.2rem;
-    block-size: 3.85rem;
-    font-size: 0.74rem;
+    flex-basis: 6rem;
+    inline-size: 6rem;
+    block-size: 7.35rem;
+    font-size: 0.88rem;
   }
 }
 

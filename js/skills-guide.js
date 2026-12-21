@@ -504,44 +504,45 @@
 
   const moves = {
     roll: {
-      duration: 1580,
+      duration: 1820,
       frames: [
-        { transform: "translateY(0) rotateY(0deg) scale(1)" },
-        { transform: "translateY(-29px) rotateY(0deg) scale(0.86)", offset: 0.22 },
-        { transform: "translateY(-33px) rotateY(360deg) scale(0.86)", offset: 0.57 },
-        { transform: "translateY(-31px) rotateY(360deg) scale(1)", offset: 0.68 },
-        { transform: "translateY(0) rotateY(360deg) scale(1)" },
+        { transform: "translateY(0)" },
+        { transform: "translateY(4px)", offset: 0.11, easing: "cubic-bezier(.15,.64,.25,1)" },
+        { transform: "translateY(-32px)", offset: 0.31 },
+        { transform: "translateY(-29px)", offset: 0.69, easing: "cubic-bezier(.46,0,.68,.45)" },
+        { transform: "translateY(3px)", offset: 0.94 },
+        { transform: "translateY(0)" },
       ],
     },
     glide: {
-      duration: 1440,
+      duration: 1460,
       frames: [
         { transform: "translate(0, 0) rotate(0deg)" },
-        { transform: "translate(0, -7px) rotate(0deg)", offset: 0.16 },
+        { transform: "translate(0, -7px) rotate(0deg)", offset: 0.15 },
         { transform: "translate(-13px, -7px) rotate(-8deg)", offset: 0.36 },
         { transform: "translate(13px, -7px) rotate(8deg)", offset: 0.67 },
-        { transform: "translate(0, -7px) rotate(0deg)", offset: 0.87 },
+        { transform: "translate(0, -7px) rotate(0deg)", offset: 0.88 },
         { transform: "translate(0, 0) rotate(0deg)" },
       ],
     },
     wave: {
       duration: 1060,
       frames: [
-        { transform: "rotate(24deg)" },
-        { transform: "rotate(-83deg)", offset: 0.23 },
-        { transform: "rotate(-53deg)", offset: 0.39 },
-        { transform: "rotate(-89deg)", offset: 0.53 },
-        { transform: "rotate(-58deg)", offset: 0.68 },
-        { transform: "rotate(24deg)" },
+        { transform: "rotate(-17deg)" },
+        { transform: "rotate(-106deg)", offset: 0.25 },
+        { transform: "rotate(-107deg)", offset: 0.73 },
+        { transform: "rotate(-17deg)" },
       ],
     },
     scan: {
       duration: 1220,
       frames: [
-        { transform: "translateX(-50%) rotateY(0deg)" },
-        { transform: "translateX(-56%) rotateY(-36deg)", offset: 0.28 },
-        { transform: "translateX(-44%) rotateY(36deg)", offset: 0.7 },
-        { transform: "translateX(-50%) rotateY(0deg)" },
+        { transform: "rotateY(0deg)" },
+        { transform: "rotateY(-34deg)", offset: 0.26 },
+        { transform: "rotateY(-34deg)", offset: 0.35 },
+        { transform: "rotateY(34deg)", offset: 0.65 },
+        { transform: "rotateY(34deg)", offset: 0.74 },
+        { transform: "rotateY(0deg)" },
       ],
     },
     nod: {
@@ -557,11 +558,11 @@
     pulse: {
       duration: 980,
       frames: [
-        { transform: "scale(1)" },
-        { transform: "scale(1.09, 0.79)", offset: 0.2 },
-        { transform: "scale(0.95, 1.13)", offset: 0.49 },
-        { transform: "scale(1.04, 0.93)", offset: 0.71 },
-        { transform: "scale(1)" },
+        { transform: "translateY(0)" },
+        { transform: "translateY(3px)", offset: 0.2 },
+        { transform: "translateY(-3px)", offset: 0.49 },
+        { transform: "translateY(1px)", offset: 0.71 },
+        { transform: "translateY(0)" },
       ],
     },
   };
@@ -588,21 +589,51 @@
   const orbit = avatar.querySelector(".skills-guide-orbit");
   const robot = document.createElement("div");
   robot.className = "skills-guide-robot";
-  robot.append(...[...avatar.children].filter((part) => part !== orbit));
+  const chassis = document.createElement("div");
+  chassis.className = "skills-guide-chassis";
+  chassis.append(...[...avatar.children].filter((part) => part !== orbit));
+  const aft = document.createElement("div");
+  aft.className = "skills-guide-aft";
+  chassis.append(aft);
+  robot.append(chassis);
   avatar.prepend(robot);
 
   const arms = ["left", "right"].map((side) => {
     const arm = document.createElement("div");
     arm.className = `skills-guide-arm skills-guide-arm-${side}`;
-    robot.append(arm);
+    const forearm = document.createElement("span");
+    forearm.className = "skills-guide-forearm";
+    arm.append(forearm);
+    chassis.append(arm);
     return arm;
   });
+
+  const legs = ["left", "right"].map((side) => {
+    const leg = document.createElement("div");
+    leg.className = `skills-guide-leg skills-guide-leg-${side}`;
+    const shin = document.createElement("span");
+    shin.className = "skills-guide-shin";
+    leg.append(shin);
+    chassis.append(leg);
+    return leg;
+  });
+  const forearms = arms.map((arm) => arm.firstElementChild);
+  const shins = legs.map((leg) => leg.firstElementChild);
 
   const thrust = document.createElement("div");
   thrust.className = "skills-guide-thrust";
   robot.append(thrust);
 
   const helmet = robot.querySelector(".skills-guide-helmet");
+  const antenna = robot.querySelector(".skills-guide-antenna");
+  const head = document.createElement("div");
+  head.className = "skills-guide-head";
+  helmet.before(head);
+  head.append(antenna, helmet);
+  const neck = document.createElement("div");
+  neck.className = "skills-guide-neck";
+  head.before(neck);
+
   const mouth = robot.querySelector(".skills-guide-mouth");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const descriptionIndex = { en: 1, de: 2, ar: 3, pl: 4, fr: 5, tr: 6, ru: 7 };
@@ -635,9 +666,91 @@
 
     const name = active.dataset.reaction;
     const move = moves[name];
-    const target = { wave: arms[1], scan: helmet, nod: helmet }[name] ?? robot;
+    const target = { wave: arms[1], scan: head, nod: helmet }[name] ?? robot;
     const timing = { duration: move.duration, easing: "ease-in-out" };
     reactions = [target.animate(move.frames, timing)];
+
+    if (name === "scan") {
+      reactions.push(
+        neck.animate(
+          [
+            { opacity: 0 },
+            { opacity: 1, offset: 0.08 },
+            { opacity: 1, offset: 0.92 },
+            { opacity: 0 },
+          ],
+          timing,
+        ),
+      );
+    }
+
+    if (name === "roll") {
+      reactions.push(
+        chassis.animate(
+          [
+            { transform: "rotateY(0deg)" },
+            { transform: "rotateY(0deg)", offset: 0.25, easing: "cubic-bezier(.45,.05,.55,.95)" },
+            { transform: "rotateY(360deg)", offset: 0.73 },
+            { transform: "rotateY(360deg)" },
+          ],
+          { duration: move.duration },
+        ),
+      );
+    }
+
+    if (name === "roll" || name === "glide" || name === "pulse") {
+      for (const [index, leg] of legs.entries()) {
+        const side = index === 0 ? 1 : -1;
+        const bend = name === "roll" ? 22 : 14;
+        reactions.push(
+          leg.animate(
+            [
+              { transform: `rotate(${side * 6}deg)` },
+              { transform: `rotate(${side * bend}deg)`, offset: 0.13 },
+              { transform: `rotate(${side * (index ? 10 : 4)}deg)`, offset: 0.37 },
+              { transform: `rotate(${side * bend}deg)`, offset: 0.91 },
+              { transform: `rotate(${side * 6}deg)` },
+            ],
+            timing,
+          ),
+          shins[index].animate(
+            [
+              { transform: "none" },
+              { transform: `rotate(${-side * bend}deg)`, offset: 0.14 },
+              { transform: `rotate(${-side * 8}deg)`, offset: 0.38 },
+              { transform: `rotate(${-side * bend}deg)`, offset: 0.92 },
+              { transform: "none" },
+            ],
+            timing,
+          ),
+          arms[index].animate(
+            [
+              { transform: `rotate(${side * 17}deg)` },
+              { transform: `rotate(${side * (index ? 42 : 29)}deg)`, offset: 0.27 },
+              { transform: `rotate(${side * 21}deg)`, offset: 0.73 },
+              { transform: `rotate(${side * 17}deg)` },
+            ],
+            timing,
+          ),
+        );
+      }
+    }
+
+    if (name === "wave") {
+      reactions.push(
+        forearms[1].animate(
+          [
+            { transform: "none" },
+            { transform: "rotate(-43deg)", offset: 0.28 },
+            { transform: "rotate(-17deg)", offset: 0.4 },
+            { transform: "rotate(-56deg)", offset: 0.53 },
+            { transform: "rotate(-23deg)", offset: 0.66 },
+            { transform: "none" },
+          ],
+          timing,
+        ),
+      );
+    }
 
     if (name === "roll" || name === "glide") {
       const isRoll = name === "roll";
@@ -659,9 +772,9 @@
       reactions.push(
         orbit.animate(
           [
-            { opacity: 0.68 },
-            { opacity: name === "pulse" ? 1 : 0.42, offset: 0.49 },
-            { opacity: 0.68 },
+            { opacity: 1 },
+            { opacity: name === "pulse" ? 0.87 : 0.8, offset: 0.49 },
+            { opacity: 1 },
           ],
           timing,
         ),
