@@ -571,6 +571,35 @@
   if (!guide) return;
 
   const container = guide.closest(".skills-container");
+  const educationList = guide.closest(".about-content")?.querySelector(".education-list");
+  const educationCards = [...(educationList?.children ?? [])];
+  const skillCategories = [...container.querySelectorAll(".skills-grid > .skill-category")];
+  let educationArrow;
+  let guidedSkillRow = -1;
+  let educationCardAnimations = [];
+
+  function educationCardPositions() {
+    const listTop = educationList.getBoundingClientRect().top;
+    return educationCards.map((card) => card.getBoundingClientRect().top - listTop);
+  }
+
+  function animateEducationCards(previousPositions) {
+    educationCardAnimations.forEach((animation) => animation.cancel());
+    educationCardAnimations = [];
+    if (!previousPositions) return;
+
+    educationCardPositions().forEach((position, index) => {
+      const offset = previousPositions[index] - position;
+      if (Math.abs(offset) < 1) return;
+      educationCardAnimations.push(
+        educationCards[index].animate(
+          [{ translate: `0 ${offset}px` }, { translate: "0 0" }],
+          { duration: 360, easing: "cubic-bezier(.22,.7,.25,1)" },
+        ),
+      );
+    });
+  }
+
   const controls = [...container.querySelectorAll("li[data-skill]")].map((item) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -789,23 +818,53 @@
     );
   }
 
+  let revealCardFrame;
+
+  function revealCardBottom(card, details) {
+    cancelAnimationFrame(revealCardFrame);
+    revealCardFrame = requestAnimationFrame(() => {
+      if (details && !details.getClientRects().length) return;
+
+      const viewport = window.visualViewport;
+      const visibleBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const cardBottom = card.getBoundingClientRect().bottom;
+      const scrollDistance = Math.ceil(cardBottom + 20 - visibleBottom);
+
+      if (scrollDistance > 0) {
+        window.scrollBy({ top: scrollDistance, behavior: "instant" });
+      }
+    });
+  }
+
   function showSkill(button, animated = false) {
     const category = button.closest(".skill-category");
     const buttonTop = button.getBoundingClientRect().top;
+    const previousEducationPositions = animated && !reduceMotion.matches && educationArrow?.getClientRects().length
+      ? educationCardPositions()
+      : null;
 
     if (guide.parentElement !== category) category.append(guide);
     updateMessage(button);
     guide.hidden = false;
+
+    const row = Math.floor(skillCategories.indexOf(category) / 2);
+    const destination = educationCards[Math.min(row + 1, educationCards.length - 1)];
+    if (educationCards.length > 1 && destination && guidedSkillRow !== row) {
+      guidedSkillRow = row;
+      educationArrow?.remove();
+      educationArrow = document.createElement("li");
+      educationArrow.className = "education-active-arrow";
+      educationArrow.setAttribute("aria-hidden", "true");
+      destination.before(educationArrow);
+    }
+    animateEducationCards(previousEducationPositions);
 
     if (!animated) return;
 
     const layoutShift = button.getBoundingClientRect().top - buttonTop;
     if (layoutShift) window.scrollBy({ top: layoutShift, behavior: "instant" });
 
-    const guideBounds = guide.getBoundingClientRect();
-    if (guideBounds.bottom > window.innerHeight || guideBounds.top < 0) {
-      guide.scrollIntoView({ block: "nearest", behavior: "instant" });
-    }
+    revealCardBottom(category);
     react();
   }
 
@@ -820,6 +879,13 @@
     if (!button) return;
     initialReaction.disconnect();
     showSkill(button, true);
+  });
+
+  educationList?.addEventListener("click", (event) => {
+    const button = event.target.closest(".toggle-details");
+    const details = button?.nextElementSibling;
+    if (!details?.matches(".education-detail") || !details.getClientRects().length) return;
+    revealCardBottom(button.closest("li"), details);
   });
 
   showSkill(controls[0]);
